@@ -117,3 +117,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; 
 .stages .reached::before { background: var(--leaf); border-color: var(--leaf); }
 .stages .reached + .reached::after { border-color: var(--leaf); }
 .stages [aria-current] { font-weight: 700; }
+
+/* Order with friends */
+#friends { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+#friends summary { font-weight: 700; cursor: pointer; }

@@ -89,16 +89,18 @@
   <aside>
     <h2>Cart</h2><div id="cart"></div>
     <h2>Order</h2><div id="order">No order yet.</div>
-    <h2>Order with friends</h2>
+    <details id="friends"><summary>Order with friends</summary>
+    <p class="small">Everyone privately says what they can eat. Then we find one kitchen for all of you.</p>
     <form id="group-form">
       <label>What for <input name="title" maxlength="60" placeholder="Friday team lunch"></label>
       <label>Who is coming, separated by commas <input name="people" placeholder="Asha, Ravi, Meera"></label>
       <label>Budget per person (₹) <input name="budget" type="number" min="1" max="10000" value="350"></label>
       <label>Deliver within (minutes) <input name="minutes" type="number" min="5" max="240" value="60"></label>
       <label class="check"><input name="eats" type="checkbox" checked> I am eating too</label>
-      <button>Get a link to share</button>
+      <button class="primary">Get a link to share</button>
     </form>
     <div id="group" aria-live="polite"></div>
+    </details>
   </aside>
 </main>
 <script src="/static/app.js"></script>

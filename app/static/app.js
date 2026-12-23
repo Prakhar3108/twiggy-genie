@@ -262,6 +262,7 @@ let watching;
 const link = (g) => location.origin + g.path;
 
 function showGroup(g) {
+  if (["collecting", "planned"].includes(g.status)) $("friends").open = true;
   $("group-form").hidden = !["ordered", "expired"].includes(g.status);
   const nodes = [el("p", g.title), el("p", link(g), "link-text")];
   const copy = el("button", "Copy link"); copy.type = "button";
