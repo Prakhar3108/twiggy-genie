@@ -272,6 +272,8 @@ def plan(db: Session, user: User, group: str | None = None, restaurant_id: str |
         **{k: quote[k] for k in ("restaurant_id", "restaurant", "items", "total", "address", "eta_minutes")},
         "people": [{**p, "confirmed": bool(order.plan["picks"][m.id].get("confirmed"))} for p, m in zip(quote["people"], members, strict=True)],
         "needs_second_confirmation": quote["total"] > limit, "warnings": warnings,
+        "checks": ["No dish breaks the diet or declared allergies of the person it is for", f"{quote['restaurant']} is open and delivers to you",
+                   "Your yes covers only these people, dishes, prices and address"],
         "next_step": "Show the restaurant, who gets what, the total and the address. Call place_order only after the user says yes.",
     }
     if len(considered) > 1 and answer.ruled_out:
