@@ -9,7 +9,7 @@ async function call(path = "", method = "GET", body) {
   const reply = await fetch(`/api/g/${code}${path}`, { method, body: body && JSON.stringify(body),
     headers: { "Content-Type": "application/json", ...(key && { "X-Guest-Key": key }) } });
   const data = await reply.json();
-  if (!reply.ok) throw new Error(data.error?.message || "Please check your answers and try again.");
+  if (!reply.ok) throw Object.assign(new Error(data.error?.message || "Please check your answers and try again."), { code: data.error?.code });
   return data;
 }
 
@@ -89,7 +89,7 @@ form.onsubmit = (event) => {
   }
   const refresh = async () => {
     try { show(await call()); }
-    catch (error) { $("intro").textContent = error.message; }
+    catch (error) { $("intro").textContent = error.message + (error.code === "NOT_FOUND" ? " Ask the person who sent it for a new one." : ""); }
   };
   await refresh();
   setInterval(() => { if (!editing && !document.hidden && key) refresh(); }, 4000);
