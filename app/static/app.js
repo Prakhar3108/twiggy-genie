@@ -48,6 +48,30 @@ function show(which) {
 }
 
 function welcome() { $("welcome").hidden = false; $("account").hidden = $("shop").hidden = true; }
+
+// One tap makes a fresh throwaway account, so two visitors never share a cart.
+const PERSONAS = [
+  { name: "Nisha", label: "Vegetarian, no peanuts", city: "Bengaluru", diet: "veg", allergens: ["peanut"], budget: 500 },
+  { name: "Harsh", label: "Jain", city: "Mumbai", diet: "jain", allergens: [], budget: 400 },
+  { name: "Farah", label: "Eats meat, no shellfish", city: "Hyderabad", diet: "nonveg", allergens: ["shellfish"], budget: 3000 },
+];
+async function tryAs({ label, ...person }) {
+  const { name, ...profile } = person;
+  token = (await (await api("/eval/token", { method: "POST", body: profile })).json()).token;
+  await api("/me", { method: "PUT", body: { ...person, area: options.cities[person.city][0] } });
+  sessionStorage.setItem("token", token);
+  await enter();
+}
+for (const p of PERSONAS) {
+  const button = el("button", "", "persona"); button.type = "button";
+  button.append(el("b", p.name), el("span", p.label), el("span", p.city));
+  button.onclick = async () => {
+    button.disabled = true; $("try-error").textContent = "";
+    try { await tryAs(p); } catch (error) { token = null; $("try-error").textContent = error.message; }
+    button.disabled = false;
+  };
+  $("personas").append(button);
+}
 $("go-login").onclick = () => show("login");
 $("go-signup").onclick = () => show("signup");
 $("account-switch").onclick = () => (mode === "profile" ? enter() : show(mode === "login" ? "signup" : "login"));
