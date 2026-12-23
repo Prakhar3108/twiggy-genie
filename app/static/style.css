@@ -107,3 +107,13 @@ footer { padding-top: 1.5rem; font-size: .88rem; color: var(--soft); }
 .stamp.done { background: var(--leaf); color: var(--paper); }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .92rem; background: var(--paper); }
 #who { flex: 1; color: var(--soft); }
+
+/* Live order */
+.stages { list-style: none; margin: .6rem 0; padding: 0; font-size: .92rem; }
+.stages li { position: relative; padding: .2rem 0 .2rem 1.6rem; color: var(--soft); }
+.stages li::before { content: ""; position: absolute; left: .2rem; top: .6rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--counter); border: 2px solid var(--line); z-index: 1; }
+.stages li + li::after { content: ""; position: absolute; left: .55rem; top: -.75rem; height: 1.35rem; border-left: 2px solid var(--line); }
+.stages .reached { color: var(--ink); }
+.stages .reached::before { background: var(--leaf); border-color: var(--leaf); }
+.stages .reached + .reached::after { border-color: var(--leaf); }
+.stages [aria-current] { font-weight: 700; }

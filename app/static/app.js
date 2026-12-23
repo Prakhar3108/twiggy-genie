@@ -218,8 +218,20 @@ function showCart(cart) {
     ...(cart.over_budget ? [el("p", `Over your usual ₹${cart.budget}.`, "warning")] : []), ...cart.problems.map((p) => el("p", p, "refused")));
 }
 
+const STAGES = { PLACED: "Placed", ACCEPTED: "Accepted", PREPARING: "Cooking", OUT_FOR_DELIVERY: "On the way", DELIVERED: "Delivered" };
+function progress(status) {
+  if (!STAGES[status]) return el("p", "Cancelled", "refused");
+  const list = el("ol", "", "stages"), at = Object.keys(STAGES).indexOf(status);
+  Object.values(STAGES).forEach((name, i) => {
+    const li = el("li", name, i <= at ? "reached" : "");
+    if (i === at) li.setAttribute("aria-current", "step");
+    list.append(li);
+  });
+  return list;
+}
+
 function showOrder(o) {
-  const nodes = [el("p", `${o.order_id}: ${o.status.replaceAll("_", " ").toLowerCase()}`), el("p", `${o.restaurant}, ₹${o.total}`)];
+  const nodes = [el("p", `${o.restaurant}, ₹${o.total}`), el("p", o.order_id, "small"), progress(o.status)];
   if (o.eta_minutes) nodes.push(el("p", `About ${o.eta_minutes} min to go`));
   if (o.can_cancel) {
     const button = el("button", "Cancel order");
