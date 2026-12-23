@@ -131,6 +131,7 @@ class PreviewOut(Out):
     address: str | None = None
     eta_minutes: int | None = None
     needs_second_confirmation: bool = False
+    checks: list[str] = Field([], description="What the server checked before showing this")
     warnings: list[str] = []
 
 

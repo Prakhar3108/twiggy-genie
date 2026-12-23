@@ -205,6 +205,25 @@ def test_big_order_needs_two_yeses(person):
     assert p.ok("place_order", confirmation_id=data["error"]["confirmation_id"])["total"] == 2058
 
 
+def test_preview_says_what_was_checked(person):
+    p = person(diet="veg", allergens=["peanut"])
+    found = p.ok("search_restaurants", avoid_allergens=["tree nuts"])["restaurants"][0]["matching_dishes"][0]
+    p.ok("add_to_cart", dish_id=found["dish_id"])
+    checks = p.ok("preview_order", avoid_allergens=["tree nuts"])["checks"]
+    assert checks[0] == "Every dish fits a vegetarian diet"
+    assert "peanut" in checks[1] and "tree nut" in checks[1]  # the profile, and what was said for this order
+    assert len(checks) == 4
+
+
+def test_checks_claim_only_what_was_checked(person):
+    p = person(diet="nonveg", allergens=["sesame"])  # no restaurant declares sesame
+    found = p.ok("search_restaurants")["restaurants"][0]["matching_dishes"][0]
+    p.ok("add_to_cart", dish_id=found["dish_id"])
+    preview = p.ok("preview_order")
+    assert len(preview["checks"]) == 2 and "sesame" not in " ".join(preview["checks"])
+    assert any("sesame" in w for w in preview["warnings"])
+
+
 def test_exactly_2000_needs_one(person, change):
     change(Dish, "D0001", price=400)
     p = person()

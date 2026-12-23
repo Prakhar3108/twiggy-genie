@@ -161,6 +161,16 @@ def _warnings(user: User, cart: Cart, quote: dict) -> list[str]:
     return warnings
 
 
+def _checks(quote: dict) -> list[str]:
+    """What cart_quote has just checked, in words. It refuses the cart when any of these is not true."""
+    diet = {"veg": "vegetarian", "jain": "Jain", "eggetarian": "eggetarian"}.get(quote["diet"])
+    avoiding = ", ".join(a.replace("_", " ") for a in quote["avoiding"])
+    return [*([f"Every dish fits a {diet} diet"] if diet else []),
+            *([f"No dish declares {avoiding}"] if avoiding else []),
+            f"{quote['restaurant']} is open and delivers to you",
+            "Your yes covers only these dishes, prices and address"]
+
+
 def preview_order(db: Session, user: User, max_total: int | None = None, avoid_allergens: list[str] | None = None,
                   diet: str | None = None, severe_allergy: bool = False) -> dict:
     """`avoid_allergens` and `diet` also apply to dishes added earlier ("wait, I'm allergic to peanuts")."""
@@ -178,7 +188,7 @@ def preview_order(db: Session, user: User, max_total: int | None = None, avoid_a
         "confirmation_id": confirmation.id, "expires_at": aware(confirmation.expires_at).isoformat(),
         **{k: quote[k] for k in ("restaurant", "items", "total", "address", "eta_minutes")},
         "needs_second_confirmation": quote["total"] > get_settings().high_value_limit,
-        "warnings": _warnings(user, cart, quote),
+        "checks": _checks(quote), "warnings": _warnings(user, cart, quote),
         "next_step": "Show the items, total and address to the user. Call place_order only after they say yes.",
     }
 
