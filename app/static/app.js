@@ -108,7 +108,7 @@ async function enter() {
   me = await (await api("/me")).json();
   $("account").hidden = $("welcome").hidden = true; $("shop").hidden = false;
   $("who").textContent = `${me.diet}${me.allergens.length ? ", no " + me.allergens.join(", ").replaceAll("_", " ") : ""} · ${me.address}`;
-  if (!$("log").children.length) say("genie", "Hi! What would you like to eat? You can write in English or Hinglish.");
+  if (!$("log").children.length) greet();
   showCart(await (await api("/cart")).json());
   const [latest] = await (await api("/orders")).json();
   if (latest) track(latest);
@@ -117,6 +117,18 @@ async function enter() {
 }
 
 // --- Chat ---
+const EXAMPLES = ["Something spicy under ₹300", "Kuch halka khana hai, jaldi chahiye", "10 veg biryanis for the office", "Order lunch with 3 friends"];
+function greet() {
+  say("genie", `Hi${me.name ? " " + me.name : ""}! What would you like to eat? You can write in English or Hinglish.`);
+  const ideas = el("div", "", "ideas");
+  for (const text of EXAMPLES) {
+    const button = el("button", text); button.type = "button";
+    button.onclick = () => { if (!$("send").disabled) send(text); };
+    ideas.append(button);
+  }
+  $("log").append(ideas);
+}
+
 function say(who, text) {
   const node = el("div", text, "msg " + who);
   $("log").append(node); node.scrollIntoView({ block: "end" });
@@ -129,6 +141,7 @@ function traceLine(e) {
 }
 
 async function send(text) {
+  document.querySelector(".ideas")?.remove();
   say("user", text);
   $("send").disabled = true;
   const trace = el("details", "", "trace"), list = el("ul"), title = el("summary", "Working…");
@@ -288,7 +301,7 @@ function speak(text) {
 
 // --- Header buttons and start ---
 $("sign-out").onclick = () => { signOut(); welcome(); };
-$("new-chat").onclick = () => { sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); say("genie", "New chat. What would you like?"); };
+$("new-chat").onclick = () => { sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); greet(); };
 $("edit-profile").onclick = () => {
   const f = $("account-form");
   show("profile");

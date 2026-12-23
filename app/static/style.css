@@ -95,3 +95,7 @@ footer { padding-top: 1.5rem; font-size: .88rem; color: var(--soft); }
 .persona { flex: 1 1 9.5rem; display: flex; flex-direction: column; text-align: left; padding: .8rem 1rem; font-weight: 400; font-size: .9rem; border-left: 5px solid var(--beet); }
 .persona b { font-size: 1.1rem; }
 .persona span { color: var(--soft); }
+
+/* Things to say first */
+.ideas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.ideas button { border-radius: 2rem; font-weight: 500; font-size: .92rem; padding: .45rem .95rem; }
