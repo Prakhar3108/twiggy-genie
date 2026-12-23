@@ -267,10 +267,12 @@ function showGroup(g) {
   const nodes = [el("p", g.title), el("p", link(g), "link-text")];
   const copy = el("button", "Copy link"); copy.type = "button";
   copy.onclick = async () => { await navigator.clipboard.writeText(link(g)); copy.textContent = "Copied"; };
-  nodes.push(copy, el("p", g.answered.length ? `Answered: ${g.answered.join(", ")}` : "Nobody has answered yet."));
-  if (g.waiting_for.length) nodes.push(el("p", `Waiting for: ${g.waiting_for.join(", ")}`));
+  const people = el("ul", "", "people");
+  for (const name of g.answered) people.append(el("li", `${name}: answered`, "in"));
+  for (const name of g.waiting_for) people.append(el("li", `${name}: waiting`));
+  nodes.push(copy, people.children.length ? people : el("p", "Nobody has answered yet.", "small"));
   if (["collecting", "planned"].includes(g.status)) {
-    const button = el("button", "Find a place for everyone"); button.type = "button"; button.id = "plan";
+    const button = el("button", "Find a place for everyone"); button.type = "button"; button.id = "plan"; button.className = "primary";
     button.onclick = () => planGroup({ start_over: false });
     nodes.push(button);
   }
