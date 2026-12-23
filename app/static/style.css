@@ -147,3 +147,4 @@ aside .ticket, #guest .ticket { --paper: var(--counter); }  /* so the torn edge 
 nav > *, .brand { white-space: nowrap; }
 @media (max-width: 760px) { nav button { padding: .4rem .6rem; font-size: .9rem; } #welcome { padding-inline: 1.1rem; } }
 #allergens > p { margin: .8rem 0 .2rem; font-size: .92rem; font-weight: 600; }
+::placeholder { color: var(--soft); opacity: 1; }
