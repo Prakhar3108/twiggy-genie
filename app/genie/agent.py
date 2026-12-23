@@ -476,6 +476,6 @@ async def chat(mcp_app, token: str, profile: dict, memory: dict, text: str, llm=
     memory["messages"] = [*memory["messages"], {"role": "user", "text": text}, {"role": "assistant", "text": message}][-24:]
     s, used = get_settings(), turn.usage
     cost = ((used["input"] - used["cached"]) * s.price_input + used["cached"] * s.price_cached + used["output"] * s.price_output) / 1e6
-    yield {"type": "done", "message": message, "awaiting_yes": bool(memory["pending"]), "order": turn.order, "trace": turn.trace,
+    yield {"type": "done", "message": message, "reply": turn.reply, "awaiting_yes": bool(memory["pending"]), "order": turn.order, "trace": turn.trace,
            "metrics": {"tool_calls": len(turn.trace), "llm_calls": turn.llm_calls, "tokens": used, "cost_usd": round(cost, 6),
                        "seconds": round(time.perf_counter() - started, 2)}}
