@@ -134,7 +134,7 @@ def _summary(name: str, data: dict) -> str:
     if name == "get_menu":
         return f"{data['name']}: {len(data['dishes'])} dishes"
     if name in CHANGES_CART or name == "view_cart":
-        return f"{len(data['items'])} items, ₹{data['total']}"
+        return f"{len(data['items'])} dish{'' if len(data['items']) == 1 else 'es'}, ₹{data['total']}"
     if name in ("start_group_order", "view_group_order"):
         waiting = f", waiting for {', '.join(data['waiting_for'])}" if data["waiting_for"] else ""
         return f"{len(data['answered'])} answered{waiting}"
