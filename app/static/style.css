@@ -51,9 +51,16 @@ aside { border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; bac
 aside h2, aside h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
 aside button { display: block; margin: .5rem 0; }
 .link-text { overflow-wrap: anywhere; font-weight: 600; }
+#toggle-cart { display: none; }
 @media (max-width: 760px) {
-  #shop { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  aside { border-left: 0; border-top: 1px solid var(--line); max-height: 28dvh; }
+  #shop { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); }
+  #toggle-cart { display: block; order: -1; margin-left: auto; padding: .35rem .8rem; }
+  header .brand { order: -2; }
+  #who { flex-basis: 100%; }
+  aside { display: none; border: 0; }
+  #shop.side-open { grid-template-rows: auto minmax(0, 1fr); }
+  .side-open aside { display: block; }
+  .side-open #log, .side-open #composer { display: none; }
 }
 
 /* First screen */

@@ -346,6 +346,11 @@ function speak(text) {
 }
 
 // --- Header buttons and start ---
+$("toggle-cart").onclick = () => {  // phones show one side at a time
+  const open = $("shop").classList.toggle("side-open");
+  $("toggle-cart").textContent = open ? "Back to chat" : "Cart and orders";
+  $("toggle-cart").setAttribute("aria-expanded", open);
+};
 $("sign-out").onclick = () => { signOut(); welcome(); };
 $("new-chat").onclick = () => { sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); greet(); };
 $("edit-profile").onclick = () => {
