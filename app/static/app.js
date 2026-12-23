@@ -117,7 +117,7 @@ async function enter() {
 }
 
 // --- Chat ---
-const EXAMPLES = ["Something spicy under ₹300", "Kuch halka khana hai, jaldi chahiye", "10 veg biryanis for the office", "Order lunch with 3 friends"];
+const EXAMPLES = ["Something spicy under ₹300", "Kuch halka khana hai, jaldi chahiye", "10 idli sambar for the office", "Order lunch with 3 friends"];
 function greet() {
   say("genie", `Hi${me.name ? " " + me.name : ""}! What would you like to eat? You can write in English or Hinglish.`);
   const ideas = el("div", "", "ideas");
