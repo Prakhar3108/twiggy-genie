@@ -337,6 +337,14 @@ def test_mcp_needs_a_valid_token(base_url):
         assert reply.status_code == 401 and "bearer" in reply.headers["www-authenticate"].lower()
 
 
+def test_unknown_address(base_url):
+    page = httpx2.get(f"{base_url}/nopage", headers={"Accept": "text/html"})
+    assert page.status_code == 404 and "nothing at this address" in page.text
+    plain = httpx2.get(f"{base_url}/.well-known/oauth-protected-resource")  # MCP clients look here and expect a plain 404
+    assert plain.status_code == 404 and "<html" not in plain.text
+    assert httpx2.get(f"{base_url}/mcp", headers={"Accept": "text/html"}).status_code == 401
+
+
 def test_people_cannot_see_each_other(person):
     a, b = person(), person()
     order = a.ok("place_order", confirmation_id=approve(a))

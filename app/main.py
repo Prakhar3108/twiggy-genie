@@ -8,6 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import Headers
 
 from .api import router
 from .config import get_settings
@@ -79,7 +80,15 @@ def create_app() -> FastAPI:
         return FileResponse(STATIC / "group.html", headers={**PAGE_HEADERS, "Referrer-Policy": "no-referrer"})
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
-    app.mount("/", mcp_app)  # serves exactly /mcp; must stay last because it matches everything
+    async def mcp_or_not_found(scope, receive, send) -> None:
+        """People who mistype an address get a page. Programs, MCP clients among them, keep the plain 404."""
+        if scope["type"] == "http" and scope["method"] == "GET" and not scope["path"].startswith("/mcp") \
+                and "text/html" in Headers(scope=scope).get("accept", ""):
+            await FileResponse(STATIC / "404.html", status_code=404, headers=PAGE_HEADERS)(scope, receive, send)
+        else:
+            await mcp_app(scope, receive, send)
+
+    app.mount("/", mcp_or_not_found)  # serves exactly /mcp; must stay last because it matches everything
     return app
 
 
