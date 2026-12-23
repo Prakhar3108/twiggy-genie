@@ -137,8 +137,8 @@ function say(who, text) {
 }
 
 function traceLine(e) {
-  const args = Object.entries(e.arguments).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`).join("; ");
-  return el("li", `${e.by === "app" ? "App" : "Genie"} → ${e.name}(${args}): ${e.summary}`, e.ok ? "" : "refused");
+  const args = Object.entries(e.arguments).filter(([, v]) => v !== null && v !== false && v !== "").map(([k, v]) => `${k.replaceAll("_", " ")}: ${Array.isArray(v) ? v.join(", ") : v}`).join("; ");
+  return el("li", `${e.by === "app" ? "App" : "Genie"} → ${e.name.replaceAll("_", " ")}${args ? ` (${args})` : ""}: ${e.summary}`, e.ok ? "" : "refused");
 }
 
 // The order as a paper ticket. Everything on it comes from the server; the model wrote none of it.
