@@ -293,3 +293,11 @@ def test_asking_for_one_place_is_answered_about_that_place(office):
             assert data["error"]["message"].startswith(f"{r['name']} cannot feed all 2 people")
             return
     raise AssertionError("expected at least one place that cannot feed them")
+
+
+def test_a_visit_without_a_group_is_not_a_refusal(person):
+    p = person()
+    reply = p.api("GET", "/groups/latest")
+    assert reply.status_code == 200 and reply.json() is None
+    with SessionLocal() as db:
+        assert not db.scalars(select(GuardrailEvent).where(GuardrailEvent.user_id == user_id(p))).all()

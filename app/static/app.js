@@ -285,7 +285,10 @@ function showGroup(g) {
   if (["collecting", "planned"].includes(g.status)) watching = setInterval(() => refreshGroup().catch(() => {}), 4000);
 }
 
-async function refreshGroup() { if (token) showGroup(await (await api("/groups/latest")).json()); }
+async function refreshGroup() {
+  const latest = token && await (await api("/groups/latest")).json();
+  if (latest) showGroup(latest);
+}
 
 async function planGroup(body) {
   const box = $("plan-box");

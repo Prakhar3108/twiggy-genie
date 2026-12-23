@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from . import group, ordering, service
@@ -16,7 +17,7 @@ from .config import get_settings
 from .db import session_scope
 from .geo import CITIES, default_location, resolve_city
 from .guardrails import ALLERGENS, DIETS, normalize_allergens, normalize_diet
-from .models import Cart, User
+from .models import Cart, GroupOrder, User
 from .security import RateLimiter, authenticate, hash_password, issue_token, read_token
 
 router = APIRouter(prefix="/api")
@@ -309,7 +310,11 @@ def start_group(body: StartGroup, user: SignedIn) -> dict:
 
 
 @router.get("/groups/latest")
-def latest_group(user: SignedIn) -> dict:
+def latest_group(user: SignedIn) -> dict | None:
+    """The page asks this on every visit. Having no group is normal, so it is not a refusal."""
+    with session_scope() as db:
+        if db.scalar(select(GroupOrder.code).where(GroupOrder.host_id == user.id).limit(1)) is None:
+            return None
     return service.run(user.id, "view_group_order")
 
 
