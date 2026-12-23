@@ -337,6 +337,16 @@ def test_mcp_needs_a_valid_token(base_url):
         assert reply.status_code == 401 and "bearer" in reply.headers["www-authenticate"].lower()
 
 
+def test_a_nul_character_is_never_a_crash(base_url, person):
+    """PostgreSQL cannot store it, SQLite can. Neither may answer with a server error."""
+    p = person()
+    profile = {"name": "a\0b", "city": "Pune", "diet": "veg", "allergens": [], "budget": 500}
+    assert p.api("PUT", "/me", json=profile).status_code in (200, 400, 422)
+    assert httpx2.post(f"{base_url}/api/auth/login", json={"email": "a\0@example.com", "password": "x"}).status_code in (400, 401, 422)
+    data, code = p.tool("add_to_cart", dish_id="\0")
+    assert code in ("NOT_FOUND", "BAD_INPUT"), data
+
+
 def test_unknown_address(base_url):
     page = httpx2.get(f"{base_url}/nopage", headers={"Accept": "text/html"})
     assert page.status_code == 404 and "nothing at this address" in page.text

@@ -132,7 +132,7 @@ All eight tools from the brief are there with their given names. For a severe al
 python -m pytest
 ```
 
-244 tests. They start the real server and talk to it with the official MCP client. Set `TEST_DATABASE_URL` to run them on PostgreSQL; CI runs both.
+245 tests. They start the real server and talk to it with the official MCP client. Set `TEST_DATABASE_URL` to run them on PostgreSQL; CI runs both.
 Genie's tests use a scripted model that misbehaves on purpose, to show that the rules hold anyway.
 
 ## Evals
@@ -176,7 +176,7 @@ This project was built with heavy use of AI.
 | Where | What the AI did | How it was checked |
 |---|---|---|
 | Research | An AI coding assistant read public projects and their reported issues | Sources are linked in [docs/REAL_WORLD_ISSUES.md](docs/REAL_WORLD_ISSUES.md) |
-| Code and tests | The assistant wrote the code and the tests | 244 tests on SQLite and PostgreSQL; a separate examiner script that uses only HTTP and MCP |
+| Code and tests | The assistant wrote the code and the tests | 245 tests on SQLite and PostgreSQL; a separate examiner script that uses only HTTP and MCP |
 | Bugs in AI-written code | An allergy was forgotten after a refused preview; a guest's blank diet broke the whole group's plan; the first eval judge was too soft | Each was found by testing, then fixed |
 | Documentation | Drafted by the assistant | Numbers come from the saved runs in `evals/` |
 | Inside the app | Genie uses OpenAI `gpt-6-luna` to understand messages and choose tools | It cannot place an order; code does that after a "yes" |

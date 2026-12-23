@@ -2,9 +2,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 
 from sqlalchemy import create_engine, event
+from sqlalchemy.exc import DataError
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import get_settings
+from .errors import Refusal
 
 
 class Base(DeclarativeBase):
@@ -36,6 +38,9 @@ def session_scope() -> Iterator[Session]:
         try:
             yield session
             session.commit()
+        except DataError as error:  # PostgreSQL refuses some values that SQLite takes, such as a NUL character in a text
+            session.rollback()
+            raise Refusal("BAD_INPUT", "One of the values has characters or a size that cannot be stored.") from error
         except BaseException:
             session.rollback()
             raise
