@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genie by Twiggy</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -27,7 +28,7 @@
       <label>Other allergies, separated by commas <input name="other"></label>
     </fieldset>
     <p id="account-error" role="alert"></p>
-    <button id="account-submit">Create account</button>
+    <button id="account-submit" class="primary">Create account</button>
     <button type="button" id="account-switch" class="link">I already have an account</button>
   </form>
 </section>
@@ -43,7 +44,7 @@
     <form id="composer">
       <input id="text" autocomplete="off" maxlength="1000" placeholder="Something spicy under 300, no peanuts" aria-label="Message">
       <button type="button" id="mic" hidden aria-pressed="false">Speak</button>
-      <button id="send">Send</button>
+      <button id="send" class="primary">Send</button>
     </form>
   </section>
   <aside>
