@@ -105,3 +105,5 @@ footer { padding-top: 1.5rem; font-size: .88rem; color: var(--soft); }
 .answer .primary { flex: 1; }
 #log > .answer { max-width: 25rem; }
 .stamp.done { background: var(--leaf); color: var(--paper); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .92rem; background: var(--paper); }
+#who { flex: 1; color: var(--soft); }
