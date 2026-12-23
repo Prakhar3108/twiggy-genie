@@ -39,7 +39,7 @@ function fillAreas() { $("account-form").area.replaceChildren(...options.cities[
 function show(which) {
   mode = which;
   const form = $("account-form"), profile = which !== "login", account = which !== "profile";
-  $("account").hidden = false; $("shop").hidden = true;
+  $("account").hidden = false; $("shop").hidden = $("welcome").hidden = true;
   $("profile-fields").hidden = !profile;
   for (const name of ["email", "password"]) { form[name].disabled = !account; form[name].parentElement.hidden = !account; }
   $("account-submit").textContent = { signup: "Create account", login: "Sign in", profile: "Save profile" }[which];
@@ -47,6 +47,9 @@ function show(which) {
   $("account-error").textContent = "";
 }
 
+function welcome() { $("welcome").hidden = false; $("account").hidden = $("shop").hidden = true; }
+$("go-login").onclick = () => show("login");
+$("go-signup").onclick = () => show("signup");
 $("account-switch").onclick = () => (mode === "profile" ? enter() : show(mode === "login" ? "signup" : "login"));
 $("account-form").onsubmit = async (event) => {
   event.preventDefault();
@@ -79,7 +82,7 @@ function signOut() {
 
 async function enter() {
   me = await (await api("/me")).json();
-  $("account").hidden = true; $("shop").hidden = false;
+  $("account").hidden = $("welcome").hidden = true; $("shop").hidden = false;
   $("who").textContent = `${me.diet}${me.allergens.length ? ", no " + me.allergens.join(", ").replaceAll("_", " ") : ""} · ${me.address}`;
   if (!$("log").children.length) say("genie", "Hi! What would you like to eat? You can write in English or Hinglish.");
   showCart(await (await api("/cart")).json());
@@ -260,7 +263,7 @@ function speak(text) {
 }
 
 // --- Header buttons and start ---
-$("sign-out").onclick = signOut;
+$("sign-out").onclick = () => { signOut(); welcome(); };
 $("new-chat").onclick = () => { sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); say("genie", "New chat. What would you like?"); };
 $("edit-profile").onclick = () => {
   const f = $("account-form");
@@ -285,5 +288,5 @@ $("copy-token").onclick = async (event) => {
     const label = el("label"), box = el("input"); box.type = "checkbox"; box.value = a;
     label.append(box, " " + a.replaceAll("_", " ")); $("allergens").append(label);
   }
-  if (token) await enter().catch(() => show("login")); else show("signup");
+  if (token) await enter().catch(() => show("login")); else welcome();
 })();

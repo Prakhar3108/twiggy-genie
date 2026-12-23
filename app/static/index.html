@@ -8,9 +8,45 @@
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<section id="account">
-  <h1>Genie by Twiggy</h1>
-  <p>Order food by chatting. Nothing is ordered until you say yes.</p>
+<div id="welcome" hidden>
+  <nav><a class="brand" href="/"><img src="/static/logo.svg" alt="">Twiggy Genie</a>
+    <span><button type="button" id="go-login" class="link">Sign in</button>
+    <button type="button" id="go-signup">Create account</button></span></nav>
+  <section class="hero">
+    <div>
+      <h1>Tell Genie what you want to eat. Nothing is ordered until you say yes.</h1>
+      <p class="lead">Your diet, allergies and limits are checked by code at every step, here and in any AI assistant that you connect.</p>
+    </div>
+    <div class="sample" aria-label="Example of an order">
+      <p class="msg user">Something spicy under ₹300, no peanuts, I'm vegetarian</p>
+      <article class="ticket">
+        <p class="stamp">Not ordered yet</p>
+        <h3>Example Kitchen</h3>
+        <ul class="lines"><li><span>1 × Chilli Paneer</span><b>₹245</b></li></ul>
+        <p class="total"><span>Total</span><b>₹245</b></p>
+        <ul class="checks"><li>Every dish fits a vegetarian diet</li><li>No dish declares peanut</li><li>Your yes covers only these dishes, prices and address</li></ul>
+      </article>
+    </div>
+  </section>
+  <section class="friends">
+    <div>
+      <h2>Eating together? Choose the restaurant last.</h2>
+      <p>Usually someone picks a place, and then finds out who cannot eat there. Here everyone opens a link and privately says what they can eat. Then code finds the one kitchen that can feed them all.</p>
+      <p>The host sees who gets which dish, never why. Private answers are erased when the order is placed.</p>
+    </div>
+    <table>
+      <caption>How often everyone gets a meal. 400 random groups of four, plus the people named, on this app's menus.</caption>
+      <thead><tr><th scope="col">The group includes</th><th scope="col">Best-rated place</th><th scope="col">Chosen last</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">One Jain</th><td>66%</td><td><b>100%</b></td></tr>
+        <tr><th scope="row">One Jain and one severe allergy</th><td>39%</td><td><b>88%</b></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <footer>Demo only: no payment and no delivery. Built by <a href="https://github.com/Prakhar3108/twiggy-genie">Prakhar Garg</a>.</footer>
+</div>
+<section id="account" hidden>
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="">Twiggy Genie</a>
   <form id="account-form">
     <label>Email <input name="email" type="email" required autocomplete="email"></label>
     <label>Password <input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
