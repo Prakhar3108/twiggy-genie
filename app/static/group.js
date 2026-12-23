@@ -32,11 +32,14 @@ function show(view) {
   if (view.me.warning) nodes.push(el("p", view.me.warning, "refused"));
   if (view.my_dish) {
     const d = view.my_dish;
-    nodes.push(el("h2", d.name), el("p", `${d.restaurant}. Your share: ₹${d.price}`),
-      el("p", d.declared_allergens.length ? `The restaurant declares: ${d.declared_allergens.join(", ").replaceAll("_", " ")}.` : "The restaurant declares no common allergens."));
+    const card = el("article", "", "ticket"), share = el("p", "", "total");
+    share.append(el("span", "Your share"), el("b", `₹${d.price}`));
+    card.append(el("p", view.status === "ordered" ? "Ordered" : "Not ordered yet", view.status === "ordered" ? "stamp done" : "stamp"),
+      el("h3", d.name), el("p", d.restaurant, "small"), share);
+    nodes.push(card, el("p", d.declared_allergens.length ? `The restaurant declares: ${d.declared_allergens.join(", ").replaceAll("_", " ")}.` : "The restaurant declares no common allergens."));
     if (view.me.needs?.allergens.length) nodes.push(el("p", "We only know what restaurants declare. If your allergy is serious, call them before you eat."));
     if (view.status === "planned" && !d.confirmed) {
-      const fine = el("button", "This is fine for me"); fine.type = "button";
+      const fine = el("button", "This is fine for me", "primary"); fine.type = "button";
       fine.onclick = () => act(() => call("/confirm", "POST", { dish_id: d.dish_id }));
       nodes.push(fine);
     } else if (view.status === "planned") nodes.push(el("p", "You confirmed this dish."));
