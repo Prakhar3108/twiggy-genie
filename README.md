@@ -18,6 +18,8 @@ agreed to, that they pay once, and that it cannot hurt them. We studied where re
 
 How it works inside: [ARCHITECTURE.md](ARCHITECTURE.md).
 
+<img src="docs/img/order.png" width="68%" alt="Chat with an order ticket stamped Not ordered yet, the checks the server made, and a button: Yes, order for 272 rupees"> <img src="docs/img/start-phone.png" width="22%" alt="First screen on a phone, with three sample people to try">
+
 ## The main idea: group orders where the restaurant is chosen last
 
 Usually the host picks a restaurant and then finds out who cannot eat there. Here everyone first enters their diet and allergies privately on a shared link. Then an exact
