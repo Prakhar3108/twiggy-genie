@@ -92,7 +92,7 @@ footer { padding-top: 1.5rem; font-size: .88rem; color: var(--soft); }
 
 /* Try it as someone */
 #personas { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .8rem; }
-.persona { flex: 1 1 9.5rem; display: flex; flex-direction: column; text-align: left; padding: .8rem 1rem; font-weight: 400; font-size: .9rem; border-left: 5px solid var(--beet); }
+.persona { flex: 1 1 9.5rem; display: flex; flex-direction: column; text-align: left; padding: .8rem 1rem; font-weight: 400; font-size: .9rem; }
 .persona b { font-size: 1.1rem; }
 .persona span { color: var(--soft); }
 
