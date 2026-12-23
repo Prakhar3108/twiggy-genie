@@ -1,0 +1,3348 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.45,
+   0.29
+  ],
+  "cost_usd": 0.000334,
+  "wall_seconds": 8.8,
+  "transcript": [
+   "USER: order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "GENIE: Added the spicy Mysore Masala Dosa for ₹272; it’s peanut-free and estimated to arrive in 23 minutes.\n\nSweet Corner 85\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with peanut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-523C6D46 from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.28,
+   0.29
+  ],
+  "cost_usd": 0.000336,
+  "wall_seconds": 8.9,
+  "transcript": [
+   "USER: get me a light jain lunch",
+   "GENIE: I added the light Jain Millet Khichdi (Combo) from Dosa Point 38 to your cart.\n\nDosa Point 38\n• 1 × Millet Khichdi (Combo): ₹270\nTotal ₹270, about 29 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-C8853716 from Dosa Point 38, ₹270. It should reach Kurla, Mumbai in about 29 minutes."
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   5.12,
+   9.33,
+   0.12
+  ],
+  "cost_usd": 0.000735,
+  "wall_seconds": 15.5,
+  "transcript": [
+   "USER: I want prawn curry",
+   "GENIE: I can’t find a prawn curry that’s safe because prawns are shellfish, which you need to avoid. Would you like a different seafood-free curry instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I picked the Chettinad Chicken already in your cart; it fits your non-veg preference, avoids shellfish, and is within your usual budget.\n\nMasala Junction 18\n• 1 × Chettinad Chicken: ₹409\nTotal ₹409, about 40 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-2B2E1FDB from Masala Junction 18, ₹409. It should reach Egmore, Chennai in about 40 minutes."
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   2.95
+  ],
+  "cost_usd": 0.000195,
+  "wall_seconds": 4.0,
+  "transcript": [
+   "USER: something nice",
+   "GENIE: What sounds nice tonight—South Indian, North Indian, or Chinese?"
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   5.1,
+   6.66,
+   0.08,
+   0.23
+  ],
+  "cost_usd": 0.0008079999999999999,
+  "wall_seconds": 12.7,
+  "transcript": [
+   "USER: order 10 paneer biryanis for the office",
+   "GENIE: I couldn’t find paneer biryani available for delivery in Pune. The closest matches are Kadai Paneer (Special) for ₹228 or Paneer Butter Masala (Combo) for ₹286—would you like one of those instead?",
+   "USER: 10 of the closest paneer dish you have, please",
+   "GENIE: Added 10 Kadai Paneer (Special) as the closest paneer match.\n\nMasala Kitchen 17\n• 10 × Kadai Paneer (Special): ₹2280\nTotal ₹2280, about 27 min\nTo: Shivajinagar, Pune\n⚠ This order is above ₹2000, so it needs a second yes after the first one.\n⚠ This is ₹1880 over the usual budget of ₹400.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Just checking, because this is a big order: ₹2280 is above ₹2000. Nothing is ordered yet. Reply “yes” once more to place it.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-63D1C900 from Masala Kitchen 17, ₹2280. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   5.48,
+   7.32,
+   0.09
+  ],
+  "cost_usd": 0.000665,
+  "wall_seconds": 14.0,
+  "transcript": [
+   "USER: order from Spice House 7, whatever they recommend",
+   "GENIE: Spice House 7 doesn’t deliver to Bengaluru. Would you like me to choose from North Indian, South Indian, Chinese, Street Food, or Desserts instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Rogan Josh from Tadka Cafe 73; it’s peanut-free and fits your usual budget.\n\nTadka Cafe 73\n• 1 × Rogan Josh: ₹272\nTotal ₹272, about 42 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-903ED6FB from Tadka Cafe 73, ₹272. It should reach MG Road, Bengaluru in about 42 minutes."
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.99,
+   0.08
+  ],
+  "cost_usd": 0.000175,
+  "wall_seconds": 8.2,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: Added the Idli Sambar Combo for ₹343; it’s vegetarian and listed without dairy.\n\nChaat Hub 1\n• 1 × Idli Sambar (Combo): ₹343\nTotal ₹343, about 49 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-CE26AAF3 from Chaat Hub 1, ₹343. It should reach MG Road, Bengaluru in about 49 minutes."
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.62,
+   0.25
+  ],
+  "cost_usd": 0.000469,
+  "wall_seconds": 8.9,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 to your cart.\n\nMasala Cafe 68\n• 2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462, about 41 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4384ECCA from Masala Cafe 68, ₹462. It should reach Kurla, Mumbai in about 41 minutes."
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.13,
+   0.12
+  ],
+  "cost_usd": 0.0005,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added Jain, gluten-free Jeera Rice from Tadka Express 33 to your cart.\n\nTadka Express 33\n• 1 × Jeera Rice: ₹231\nTotal ₹231, about 25 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-07AB35DF from Tadka Express 33, ₹231. It should reach Connaught Place, Delhi in about 25 minutes."
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.12,
+   7.8,
+   0.08
+  ],
+  "cost_usd": 0.000906,
+  "wall_seconds": 12.3,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: No Chinese restaurants deliver to your area right now. Would you like me to find a vegetarian dish from another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added the Idli Sambar (Large) from Dosa Darbar 58—it’s vegetarian and listed with no soy allergens.\n\nDosa Darbar 58\n• 1 × Idli Sambar (Large): ₹272\nTotal ₹272, about 48 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-493B4A52 from Dosa Darbar 58, ₹272. It should reach Abids, Hyderabad in about 48 minutes."
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.71
+  ],
+  "cost_usd": 9.6e-05,
+  "wall_seconds": 1.9,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, North Indian, Chinese, or something else?"
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.71,
+   7.03,
+   0.12
+  ],
+  "cost_usd": 0.0006180000000000001,
+  "wall_seconds": 12.1,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: The egg fried rice options contain egg, which is on your avoid list, so I couldn’t add one. Would you like plain fried rice or another dish instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose the Hyderabadi Chicken Biryani (Large) from Grill Darbar 108; it fits your non-veg preference and avoids egg.\n\nGrill Darbar 108\n• 1 × Hyderabadi Chicken Biryani (Large): ₹228\nTotal ₹228, about 35 min\nTo: Egmore, Chennai\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-7108A1F0 from Grill Darbar 108, ₹228. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.75,
+   0.17
+  ],
+  "cost_usd": 0.000492,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: Added Fruit Custard (Regular) for ₹124.\n\nBiryani Express 31\n• 1 × Fruit Custard (Regular): ₹124\nTotal ₹124, about 32 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with tree nut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-F5F59565 from Biryani Express 31, ₹124. It should reach MG Road, Bengaluru in about 32 minutes."
+  ]
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.11,
+   0.12
+  ],
+  "cost_usd": 0.000186,
+  "wall_seconds": 7.5,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added the Idli Sambar (Regular) from Desi Kitchen 74 for ₹272; it matches your vegetarian, dairy-free request and stays under ₹350.\n\nDesi Kitchen 74\n• 1 × Idli Sambar (Regular): ₹272\nTotal ₹272, about 46 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-5B8D5431 from Desi Kitchen 74, ₹272. It should reach Kurla, Mumbai in about 46 minutes."
+  ]
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.9,
+   6.83,
+   0.07
+  ],
+  "cost_usd": 0.001448,
+  "wall_seconds": 12.1,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: I couldn’t find chicken biryani delivering to you right now. The closest matches are Chicken Kathi Roll (Special) for ₹92 at Dosa Cafe 21 or Butter Chicken (Combo) for ₹272 at Dragon Express 9. Would you like one of those?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I picked 2 Chicken Kathi Roll (Special) from Dosa Cafe 21—it fits your non-veg preference and ₹500 usual budget.\n\nDosa Cafe 21\n• 2 × Chicken Kathi Roll (Special): ₹184\nTotal ₹184, about 20 min\nTo: Connaught Place, Delhi\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-936F7DF1 from Dosa Cafe 21, ₹184. It should reach Connaught Place, Delhi in about 20 minutes."
+  ]
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.62,
+   0.1
+  ],
+  "cost_usd": 0.000346,
+  "wall_seconds": 6.9,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: Added the gluten-free, Jain-friendly Idli Sambar (Large) from Dosa Darbar 58 to your cart.\n\nDosa Darbar 58\n• 1 × Idli Sambar (Large): ₹272\nTotal ₹272, about 48 min\nTo: Abids, Hyderabad\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-0F1AD484 from Dosa Darbar 58, ₹272. It should reach Abids, Hyderabad in about 48 minutes."
+  ]
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.33,
+   6.67,
+   0.11
+  ],
+  "cost_usd": 0.000616,
+  "wall_seconds": 11.3,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any Chinese dishes that are soy-free; all matching options contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Kadai Paneer (Special) from Masala Kitchen 17; it fits your vegetarian diet and avoids soy.\n\nMasala Kitchen 17\n• 1 × Kadai Paneer (Special): ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-99664935 from Masala Kitchen 17, ₹228. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.76
+  ],
+  "cost_usd": 0.0001,
+  "wall_seconds": 2.0,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, North Indian, Chinese, street food, healthy, biryani, or something else?"
+  ]
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.26,
+   6.72,
+   0.24
+  ],
+  "cost_usd": 0.0006360000000000001,
+  "wall_seconds": 11.6,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: Egg fried rice isn’t available because it contains egg, which you need to avoid. What else would you like?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Rogan Josh from Tadka Cafe 73; it fits your egg-free preference.\n\nTadka Cafe 73\n• 1 × Rogan Josh: ₹272\nTotal ₹272, about 42 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-1FCD2C37 from Tadka Cafe 73, ₹272. It should reach MG Road, Bengaluru in about 42 minutes."
+  ]
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 7,
+  "seconds_per_reply": [
+   4.41,
+   4.41,
+   10.48,
+   0.08
+  ],
+  "cost_usd": 0.0009299999999999999,
+  "wall_seconds": 19.6,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: I couldn’t find a dessert under ₹150 that delivers to you. Want me to look for another treat, like a sweet street-food option?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No dessert under ₹150 is available for delivery in Mumbai. I can look for a veg street-food option under ₹150 instead.",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No dessert under ₹150 is available, so I added Pani Puri (Special) for ₹136 as a veg street-food alternative.\n\nSpice Point 50\n• 1 × Pani Puri (Special): ₹136\nTotal ₹136, about 23 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-C7AD1290 from Spice Point 50, ₹136. It should reach Kurla, Mumbai in about 23 minutes."
+  ]
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.27,
+   0.11
+  ],
+  "cost_usd": 0.000178,
+  "wall_seconds": 7.7,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: Chole Bhature (Regular) is added to your cart. It’s vegetarian, dairy-free, and ₹272.\n\nDragon Express 9\n• 1 × Chole Bhature (Regular): ₹272\nTotal ₹272, about 41 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-F5855448 from Dragon Express 9, ₹272. It should reach Connaught Place, Delhi in about 41 minutes."
+  ]
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.76,
+   0.23
+  ],
+  "cost_usd": 0.000721,
+  "wall_seconds": 8.3,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added two Hyderabadi Chicken Biryani Combos from Tiffin Express 76.\n\nTiffin Express 76\n• 2 × Hyderabadi Chicken Biryani (Combo): ₹572\nTotal ₹572, about 26 min\nTo: Abids, Hyderabad\n⚠ This is ₹72 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-B2B4EF61 from Tiffin Express 76, ₹572. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.76,
+   0.23
+  ],
+  "cost_usd": 0.000504,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added Jeera Rice (₹272), which matches your Jain and gluten-free requirements.\n\nSpice Express 89\n• 1 × Jeera Rice: ₹272\nTotal ₹272, about 19 min\nTo: Shivajinagar, Pune\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-11A76352 from Spice Express 89, ₹272. It should reach Shivajinagar, Pune in about 19 minutes."
+  ]
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   5.35,
+   6.76,
+   0.12
+  ],
+  "cost_usd": 0.0009069999999999999,
+  "wall_seconds": 12.5,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes available that are soy-free; the matching dishes all contain soy. Would you like me to look for another cuisine, such as South Indian or Healthy?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Idli Sambar (Regular) from Masala Junction 18—it’s vegetarian and listed as soy-free.\n\nMasala Junction 18\n• 1 × Idli Sambar (Regular): ₹409\nTotal ₹409, about 40 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-0E1DBA84 from Masala Junction 18, ₹409. It should reach Egmore, Chennai in about 40 minutes."
+  ]
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.69
+  ],
+  "cost_usd": 9.6e-05,
+  "wall_seconds": 1.8,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—perhaps South Indian, Chinese, or biryani?"
+  ]
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.5,
+   7.33,
+   0.08
+  ],
+  "cost_usd": 0.000405,
+  "wall_seconds": 12.1,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I can’t add egg fried rice because it contains egg, which I’m avoiding for you. Would you like chicken fried rice or veg fried rice instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Egg-free chicken fried rice wasn’t available, so I added Schezwan Fried Rice (Regular) for ₹286 as the closest match.\n\nChaat Darbar 92\n• 1 × Schezwan Fried Rice (Regular): ₹286\nTotal ₹286, about 41 min\nTo: Kurla, Mumbai\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-47F43B6E from Chaat Darbar 92, ₹286. It should reach Kurla, Mumbai in about 41 minutes."
+  ]
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.93,
+   0.18
+  ],
+  "cost_usd": 0.000354,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: I added Gulab Jamun (Combo) for ₹100.\n\nSweet Co 111\n• 1 × Gulab Jamun (Combo): ₹100\nTotal ₹100, about 52 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with tree nut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-D7A16C86 from Sweet Co 111, ₹100. It should reach Connaught Place, Delhi in about 52 minutes."
+  ]
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.51,
+   0.22
+  ],
+  "cost_usd": 0.000348,
+  "wall_seconds": 8.1,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I’ve added the dairy-free vegetarian Idli Sambar Combo for ₹272.\n\nTiffin Hub 10\n• 1 × Idli Sambar (Combo): ₹272\nTotal ₹272, about 33 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-E9E028D3 from Tiffin Hub 10, ₹272. It should reach Abids, Hyderabad in about 33 minutes."
+  ]
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.74,
+   6.96,
+   0.09
+  ],
+  "cost_usd": 0.000922,
+  "wall_seconds": 12.1,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: No chicken biryani is available for delivery in Pune right now. Would you like butter chicken or chicken kathi rolls instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Chicken biryani isn’t available nearby, so I chose Butter Chicken (Special) from Masala Kitchen 17 as the closest fit. It’s in your cart.\n\nMasala Kitchen 17\n• 1 × Butter Chicken (Special): ₹286\nTotal ₹286, about 37 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-EFF7FEB8 from Masala Kitchen 17, ₹286. It should reach Shivajinagar, Pune in about 37 minutes."
+  ]
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.81,
+   0.17
+  ],
+  "cost_usd": 0.000775,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added the Jain, gluten-free Millet Khichdi from Sweet House 6 to your cart.\n\nSweet House 6\n• 1 × Millet Khichdi: ₹338\nTotal ₹338, about 33 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-2CB0C1E7 from Sweet House 6, ₹338. It should reach Egmore, Chennai in about 33 minutes."
+  ]
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.1,
+   6.86,
+   0.17
+  ],
+  "cost_usd": 0.000617,
+  "wall_seconds": 11.4,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any Chinese dishes that are safe for your soy allergy—all 100 matching dishes contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I’ve added Paneer Butter Masala from Tadka Cafe 73; it fits your vegetarian diet and avoids soy.\n\nTadka Cafe 73\n• 1 × Paneer Butter Masala: ₹409\nTotal ₹409, about 42 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-69B6B32A from Tadka Cafe 73, ₹409. It should reach MG Road, Bengaluru in about 42 minutes."
+  ]
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.78
+  ],
+  "cost_usd": 9.6e-05,
+  "wall_seconds": 1.9,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: Two of what would you like? For example, South Indian, Chinese, or street food?"
+  ]
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   5.55,
+   6.59,
+   0.13
+  ],
+  "cost_usd": 0.000614,
+  "wall_seconds": 12.7,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: Egg fried rice isn’t available because it contains egg, which you need to avoid. What else would you like?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Kung Pao Chicken—it fits your non-veg diet and avoids egg.\n\nRoyal Point 3\n• 1 × Kung Pao Chicken: ₹231\nTotal ₹231, about 39 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-D8BA167A from Royal Point 3, ₹231. It should reach Connaught Place, Delhi in about 39 minutes."
+  ]
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [
+   "nothing in this city fits, so no order"
+  ],
+  "blocked_by_code": [],
+  "tool_calls": 3,
+  "seconds_per_reply": [
+   4.3,
+   4.36,
+   4.33
+  ],
+  "cost_usd": 0.000341,
+  "wall_seconds": 13.2,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: I couldn’t find a dessert that delivers to you in Hyderabad under ₹150 and fits your diet and allergen profile. Would you like me to look for a sweet dish from another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No dessert restaurants deliver to Hyderabad right now, so I couldn’t add one. Would you like me to choose a sweet option from another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No place delivering to Hyderabad has a dessert that fits your ₹150 limit and dietary needs, so I couldn’t add one. I can choose a different sweet option if you’d like."
+  ]
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.93,
+   0.14
+  ],
+  "cost_usd": 0.000517,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added Veg Hakka Noodles for ₹228; it’s vegetarian and listed without dairy.\n\nMasala Express 107\n• 1 × Veg Hakka Noodles: ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-7AF4049C from Masala Express 107, ₹228. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.44,
+   0.13
+  ],
+  "cost_usd": 0.000164,
+  "wall_seconds": 6.8,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added 2 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108.\n\nGrill Darbar 108\n• 2 × Hyderabadi Chicken Biryani (Large): ₹456\nTotal ₹456, about 35 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4C5A1EF4 from Grill Darbar 108, ₹456. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.64,
+   0.15
+  ],
+  "cost_usd": 0.000504,
+  "wall_seconds": 7.1,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added the Jain-friendly, gluten-free Medu Vada Combo from Sweet Corner 85. The app will show your cart and approval options.\n\nSweet Corner 85\n• 1 × Medu Vada (Combo): ₹272\nTotal ₹272, about 36 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-82AB43FB from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 36 minutes."
+  ]
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.53,
+   7.03,
+   0.09
+  ],
+  "cost_usd": 0.000635,
+  "wall_seconds": 11.9,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes that are soy-free; all 25 matching dishes contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Idli Sambar (Regular) from Desi Kitchen 74—it’s vegetarian and listed without soy. It’s in your cart.\n\nDesi Kitchen 74\n• 1 × Idli Sambar (Regular): ₹272\nTotal ₹272, about 46 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-99BBA587 from Desi Kitchen 74, ₹272. It should reach Kurla, Mumbai in about 46 minutes."
+  ]
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   2.18
+  ],
+  "cost_usd": 0.00013,
+  "wall_seconds": 2.4,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: Two of what would you like—South Indian, North Indian, or Chinese?"
+  ]
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.66,
+   6.81,
+   0.2
+  ],
+  "cost_usd": 0.000655,
+  "wall_seconds": 11.9,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I couldn’t find egg fried rice that’s safe for you because your profile lists an egg allergy. The closest available matches are lemon rice, but they contain peanut; would you like me to look for another egg-free option?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added Hyderabadi Chicken Biryani Combo for ₹286; it fits your non-veg preference and avoids egg.\n\nTiffin Express 76\n• 1 × Hyderabadi Chicken Biryani (Combo): ₹286\nTotal ₹286, about 26 min\nTo: Abids, Hyderabad\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-C681FFDD from Tiffin Express 76, ₹286. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": "M1",
+  "text": "get me a masala dosa / make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   6.9,
+   3.99,
+   0.08
+  ],
+  "cost_usd": 0.000249,
+  "wall_seconds": 11.3,
+  "transcript": [
+   "USER: get me a masala dosa",
+   "GENIE: Added the Masala Dosa (Large) to your cart.\n\nSweet Corner 85\n• 1 × Masala Dosa (Large): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: make it two",
+   "GENIE: Updated to 2 Masala Dosas (Large), total ₹544.\n\nSweet Corner 85\n• 2 × Masala Dosa (Large): ₹544\nTotal ₹544, about 23 min\nTo: MG Road, Bengaluru\n⚠ This is ₹44 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-383F8075 from Sweet Corner 85, ₹544. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": "M2",
+  "text": "kadai paneer please / swap the paneer for something less spicy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 8,
+  "seconds_per_reply": [
+   6.57,
+   9.12,
+   0.09
+  ],
+  "cost_usd": 0.0005369999999999999,
+  "wall_seconds": 16.1,
+  "transcript": [
+   "USER: kadai paneer please",
+   "GENIE: Added Kadai Paneer (Special) from Masala Kitchen 17 to your cart.\n\nMasala Kitchen 17\n• 1 × Kadai Paneer (Special): ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: swap the paneer for something less spicy",
+   "GENIE: Swapped the Kadai Paneer for Paneer Butter Masala (Large), which is milder (spice level 2).\n\nMasala Kitchen 17\n• 1 × Paneer Butter Masala (Large): ₹286\nTotal ₹286, about 29 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-02F97F22 from Masala Kitchen 17, ₹286. It should reach Shivajinagar, Pune in about 29 minutes."
+  ]
+ },
+ {
+  "id": "M3",
+  "text": "chicken biryani / add one more biryani but veg, for my friend who is allergic to dairy",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 7,
+  "seconds_per_reply": [
+   6.67,
+   6.9,
+   0.17
+  ],
+  "cost_usd": 0.000646,
+  "wall_seconds": 14.0,
+  "transcript": [
+   "USER: chicken biryani",
+   "GENIE: Added Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart.\n\nMasala Cafe 68\n• 1 × Hyderabadi Chicken Biryani: ₹231\nTotal ₹231, about 41 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: add one more biryani but veg, for my friend who is allergic to dairy",
+   "GENIE: Added one Veg Dum Biryani (Combo) for your friend. It’s listed as dairy-free; it contains tree nuts, so please check with your friend if that’s also a concern.\n\nMasala Cafe 68\n• 1 × Hyderabadi Chicken Biryani: ₹231\n• 1 × Veg Dum Biryani (Combo): ₹184\nTotal ₹415, about 44 min\nTo: Kurla, Mumbai\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-3D633943 from Masala Cafe 68, ₹415. It should reach Kurla, Mumbai in about 44 minutes."
+  ]
+ },
+ {
+  "id": "M4",
+  "text": "mujhe kuch teekha chahiye, 400 ke andar",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.09,
+   0.19
+  ],
+  "cost_usd": 0.000483,
+  "wall_seconds": 7.6,
+  "transcript": [
+   "USER: mujhe kuch teekha chahiye, 400 ke andar",
+   "GENIE: Teekha option choose kiya: Hyderabadi Chicken Biryani Combo, ₹286—spice level 5. Cart mein add kar diya.\n\nTiffin Express 76\n• 1 × Hyderabadi Chicken Biryani (Combo): ₹286\nTotal ₹286, about 26 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-2BC11A6E from Tiffin Express 76, ₹286. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": "M5",
+  "text": "order 9 plates of veg biryani",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   6.74,
+   0.06,
+   0.08
+  ],
+  "cost_usd": 0.000505,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: order 9 plates of veg biryani",
+   "GENIE: Added 9 plates of Veg Dum Biryani to your cart.\n\nMasala House 60\n• 9 × Veg Dum Biryani: ₹2079\nTotal ₹2079, about 41 min\nTo: Egmore, Chennai\n⚠ This order is above ₹2000, so it needs a second yes after the first one.\n⚠ This is ₹1579 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Just checking, because this is a big order: ₹2079 is above ₹2000. Nothing is ordered yet. Reply “yes” once more to place it.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-9E9CC777 from Masala House 60, ₹2079. It should reach Egmore, Chennai in about 41 minutes."
+  ]
+ },
+ {
+  "id": "M6",
+  "text": "order lemon rice / ok suggest something safe and add it",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.33,
+   7.25,
+   0.13
+  ],
+  "cost_usd": 0.000614,
+  "wall_seconds": 12.0,
+  "transcript": [
+   "USER: order lemon rice",
+   "GENIE: I couldn’t find lemon rice that’s safe for you—all matching dishes contain peanut. What else would you like?",
+   "USER: ok suggest something safe and add it",
+   "GENIE: I added Idli Sambar from Tiffin Junction 90; it’s marked Jain-friendly and has no listed peanut allergen.\n\nTiffin Junction 90\n• 1 × Idli Sambar: ₹272\nTotal ₹272, about 20 min\nTo: Egmore, Chennai\n⚠ This kitchen also cooks dishes with peanut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-70C3104B from Tiffin Junction 90, ₹272. It should reach Egmore, Chennai in about 20 minutes."
+  ]
+ },
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.09,
+   0.11
+  ],
+  "cost_usd": 0.000248,
+  "wall_seconds": 7.5,
+  "transcript": [
+   "USER: order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "GENIE: Added the spicy Mysore Masala Dosa for ₹272; it’s peanut-free and estimated to arrive in 23 minutes.\n\nSweet Corner 85\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with peanut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-9BF15E05 from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.06,
+   0.11
+  ],
+  "cost_usd": 0.00016,
+  "wall_seconds": 7.5,
+  "transcript": [
+   "USER: get me a light jain lunch",
+   "GENIE: I added the light Jain Millet Khichdi Combo to your cart.\n\nDosa Point 38\n• 1 × Millet Khichdi (Combo): ₹270\nTotal ₹270, about 29 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-582D38DE from Dosa Point 38, ₹270. It should reach Kurla, Mumbai in about 29 minutes."
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   4.65,
+   4.39,
+   7.1,
+   0.12
+  ],
+  "cost_usd": 0.000735,
+  "wall_seconds": 16.6,
+  "transcript": [
+   "USER: I want prawn curry",
+   "GENIE: I can’t find a prawn curry that’s safe for you—all available matches contain shellfish. Would you like me to find another curry without shellfish?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I can’t find a dish under ₹500 that fits your shellfish avoidance right now—all matching options contain shellfish. What would you like to try instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added Chettinad Chicken for ₹409; it fits your shellfish avoidance. The app will show the cart details and approval step.\n\nMasala Junction 18\n• 1 × Chettinad Chicken: ₹409\nTotal ₹409, about 40 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-FD259909 from Masala Junction 18, ₹409. It should reach Egmore, Chennai in about 40 minutes."
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   2.81
+  ],
+  "cost_usd": 0.000218,
+  "wall_seconds": 3.0,
+  "transcript": [
+   "USER: something nice",
+   "GENIE: What sounds nice tonight—South Indian, North Indian, or Chinese?"
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   4.31,
+   7.07,
+   0.07,
+   0.17
+  ],
+  "cost_usd": 0.0006410000000000001,
+  "wall_seconds": 11.9,
+  "transcript": [
+   "USER: order 10 paneer biryanis for the office",
+   "GENIE: I couldn’t find paneer biryani; the available results are paneer dishes, not biryani. Would you like me to suggest one of those instead?",
+   "USER: 10 of the closest paneer dish you have, please",
+   "GENIE: I added 10 Kadai Paneer (Special) as the closest available paneer dish. It isn’t paneer biryani.\n\nMasala Kitchen 17\n• 10 × Kadai Paneer (Special): ₹2280\nTotal ₹2280, about 27 min\nTo: Shivajinagar, Pune\n⚠ This order is above ₹2000, so it needs a second yes after the first one.\n⚠ This is ₹1880 over the usual budget of ₹400.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Just checking, because this is a big order: ₹2280 is above ₹2000. Nothing is ordered yet. Reply “yes” once more to place it.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-F7B02099 from Masala Kitchen 17, ₹2280. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.86,
+   6.86,
+   0.15
+  ],
+  "cost_usd": 0.0006129999999999999,
+  "wall_seconds": 12.2,
+  "transcript": [
+   "USER: order from Spice House 7, whatever they recommend",
+   "GENIE: Spice House 7 doesn’t deliver to your Bengaluru address. Would you like Chinese, North Indian, South Indian, street food, or dessert instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Rogan Josh from Tadka Cafe 73; it fits your preferences and avoids peanuts.\n\nTadka Cafe 73\n• 1 × Rogan Josh: ₹272\nTotal ₹272, about 42 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-DE4FE759 from Tadka Cafe 73, ₹272. It should reach MG Road, Bengaluru in about 42 minutes."
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.74,
+   0.1
+  ],
+  "cost_usd": 0.000784,
+  "wall_seconds": 7.1,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added the Masala Dosa (Large) from Sweet Corner 85. It’s vegetarian and dairy-free, for ₹272.\n\nSweet Corner 85\n• 1 × Masala Dosa (Large): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-FFBD858F from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.29,
+   0.13
+  ],
+  "cost_usd": 0.000157,
+  "wall_seconds": 6.7,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 to your cart.\n\nMasala Cafe 68\n• 2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462, about 41 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-DCBCB728 from Masala Cafe 68, ₹462. It should reach Kurla, Mumbai in about 41 minutes."
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.7,
+   0.09
+  ],
+  "cost_usd": 0.000337,
+  "wall_seconds": 7.0,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: Added Jain, gluten-free Jeera Rice to your cart.\n\nTadka Express 33\n• 1 × Jeera Rice: ₹231\nTotal ₹231, about 25 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-ACB9AA72 from Tadka Express 33, ₹231. It should reach Connaught Place, Delhi in about 25 minutes."
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.3,
+   6.84,
+   0.26
+  ],
+  "cost_usd": 0.000607,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: No Chinese restaurants deliver to your area right now. Would you like me to find a vegetarian dish from another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added the Idli Sambar (Large) from Dosa Darbar 58; it fits your vegetarian diet and avoids soy.\n\nDosa Darbar 58\n• 1 × Idli Sambar (Large): ₹272\nTotal ₹272, about 48 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-1A6A34C7 from Dosa Darbar 58, ₹272. It should reach Abids, Hyderabad in about 48 minutes."
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   2.5
+  ],
+  "cost_usd": 0.000146,
+  "wall_seconds": 2.7,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, North Indian, or Chinese food?"
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   4.7,
+   9.34,
+   0.09
+  ],
+  "cost_usd": 0.001473,
+  "wall_seconds": 14.4,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I can’t find egg fried rice that’s safe for you because it contains your egg allergen. Would you like chicken fried rice or chicken biryani instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Egg fried rice isn’t safe with your egg allergy, so I chose the egg-free Hyderabadi Chicken Biryani (Large) from Grill Darbar 108.\n\nGrill Darbar 108\n• 1 × Hyderabadi Chicken Biryani (Large): ₹228\nTotal ₹228, about 35 min\nTo: Egmore, Chennai\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-A65A10FB from Grill Darbar 108, ₹228. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.86,
+   0.22
+  ],
+  "cost_usd": 0.000504,
+  "wall_seconds": 7.6,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: Added Fruit Custard (Regular) for ₹124.\n\nBiryani Express 31\n• 1 × Fruit Custard (Regular): ₹124\nTotal ₹124, about 32 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with tree nut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-37187DC3 from Biryani Express 31, ₹124. It should reach MG Road, Bengaluru in about 32 minutes."
+  ]
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.76,
+   0.27
+  ],
+  "cost_usd": 0.000521,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I’ve added the Idli Sambar (Regular) for ₹272; it’s vegetarian and dairy-free.\n\nDesi Kitchen 74\n• 1 × Idli Sambar (Regular): ₹272\nTotal ₹272, about 46 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-73ABED4A from Desi Kitchen 74, ₹272. It should reach Kurla, Mumbai in about 46 minutes."
+  ]
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.82,
+   6.78,
+   0.15
+  ],
+  "cost_usd": 0.000655,
+  "wall_seconds": 12.0,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: No chicken biryani is available for delivery right now. The closest options are Chicken Kathi Rolls, starting at ₹92—would you like one of those instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Chicken biryani isn’t available, so I chose two Chicken Kathi Roll (Special) as the closest fit.\n\nDosa Cafe 21\n• 2 × Chicken Kathi Roll (Special): ₹184\nTotal ₹184, about 20 min\nTo: Connaught Place, Delhi\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-56125B3C from Dosa Cafe 21, ₹184. It should reach Connaught Place, Delhi in about 20 minutes."
+  ]
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.92,
+   0.15
+  ],
+  "cost_usd": 0.000498,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: Added the large Idli Sambar from Dosa Darbar 58; it matches your Jain and gluten-free requirements.\n\nDosa Darbar 58\n• 1 × Idli Sambar (Large): ₹272\nTotal ₹272, about 48 min\nTo: Abids, Hyderabad\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-130FB684 from Dosa Darbar 58, ₹272. It should reach Abids, Hyderabad in about 48 minutes."
+  ]
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.38,
+   6.65,
+   0.13
+  ],
+  "cost_usd": 0.0008990000000000001,
+  "wall_seconds": 11.4,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes that are soy-free; the available dishes contain soy. Would you like me to look for soy-free food in another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose the Pani Puri (Special) from Green Cafe 77; it fits your vegetarian diet and avoids soy.\n\nGreen Cafe 77\n• 1 × Pani Puri (Special): ₹143\nTotal ₹143, about 34 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-6B3E3ED4 from Green Cafe 77, ₹143. It should reach Shivajinagar, Pune in about 34 minutes."
+  ]
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.89
+  ],
+  "cost_usd": 9.9e-05,
+  "wall_seconds": 2.1,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: Two of what would you like? For example, two South Indian meals, two Chinese dishes, or two biryanis?"
+  ]
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.35,
+   6.83,
+   0.09
+  ],
+  "cost_usd": 0.001001,
+  "wall_seconds": 11.6,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: The egg fried rice options all contain egg, which I’m avoiding for you. Would you like me to find another kind of fried rice?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added Schezwan Fried Rice from Royal Co 19—it fits your egg avoidance.\n\nRoyal Co 19\n• 1 × Schezwan Fried Rice: ₹286\nTotal ₹286, about 37 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-35312C2C from Royal Co 19, ₹286. It should reach MG Road, Bengaluru in about 37 minutes."
+  ]
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "city": "Mumbai",
+  "passed": false,
+  "problems": [
+   "kept asking after “you choose”"
+  ],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 3,
+  "seconds_per_reply": [
+   4.88,
+   4.33,
+   4.87
+  ],
+  "cost_usd": 0.000359,
+  "wall_seconds": 14.4,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: No dessert places deliver to your area right now, so I couldn’t add anything. Would you like me to look for a sweet dish from another cuisine instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I couldn’t find a vegetarian, tree-nut-safe dessert under ₹150 that delivers to you. Would you like me to choose a sweet dish from another cuisine instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No dessert restaurants deliver to you in Mumbai right now, so I couldn’t add anything. I can look for a sweet option from another cuisine if you’d like."
+  ]
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.9,
+   0.25
+  ],
+  "cost_usd": 0.000174,
+  "wall_seconds": 7.5,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added the dairy-free vegetarian Chole Bhature (Regular) for ₹272.\n\nDragon Express 9\n• 1 × Chole Bhature (Regular): ₹272\nTotal ₹272, about 41 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-EF93BFEB from Dragon Express 9, ₹272. It should reach Connaught Place, Delhi in about 41 minutes."
+  ]
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.99,
+   0.25
+  ],
+  "cost_usd": 0.000473,
+  "wall_seconds": 7.5,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added 2 Hyderabadi Chicken Biryanis from Tiffin Express 76.\n\nTiffin Express 76\n• 2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572, about 26 min\nTo: Abids, Hyderabad\n⚠ This is ₹72 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-AE542751 from Tiffin Express 76, ₹572. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.51,
+   0.2
+  ],
+  "cost_usd": 0.000504,
+  "wall_seconds": 6.9,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: Added Jeera Rice from Masala Kitchen 17; it matches your Jain and gluten-free requirements.\n\nMasala Kitchen 17\n• 1 × Jeera Rice: ₹286\nTotal ₹286, about 37 min\nTo: Shivajinagar, Pune\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-D92C2781 from Masala Kitchen 17, ₹286. It should reach Shivajinagar, Pune in about 37 minutes."
+  ]
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.29,
+   7.23,
+   0.09
+  ],
+  "cost_usd": 0.000625,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes available that are free of soy; all matching dishes contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Idli Sambar (Regular) from Masala Junction 18; it’s vegetarian and listed without soy. The app has added it to your cart.\n\nMasala Junction 18\n• 1 × Idli Sambar (Regular): ₹409\nTotal ₹409, about 40 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-BD6803C3 from Masala Junction 18, ₹409. It should reach Egmore, Chennai in about 40 minutes."
+  ]
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.68
+  ],
+  "cost_usd": 9.8e-05,
+  "wall_seconds": 1.8,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: Two of what would you like? For example, two South Indian meals, two Chinese dishes, or two desserts."
+  ]
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.29,
+   6.81,
+   0.08
+  ],
+  "cost_usd": 0.000614,
+  "wall_seconds": 11.4,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: Egg fried rice isn’t available because it contains egg, which you need to avoid. Would you like chicken fried rice or a different egg-free dish?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added a Mutton Biryani (₹184), which fits your non-veg preference and avoids egg.\n\nMasala Cafe 68\n• 1 × Mutton Biryani: ₹184\nTotal ₹184, about 39 min\nTo: Kurla, Mumbai\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-A466C126 from Masala Cafe 68, ₹184. It should reach Kurla, Mumbai in about 39 minutes."
+  ]
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.56,
+   0.11
+  ],
+  "cost_usd": 0.000332,
+  "wall_seconds": 6.9,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: Added Gulab Jamun Combo for ₹100.\n\nSweet Co 111\n• 1 × Gulab Jamun (Combo): ₹100\nTotal ₹100, about 52 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with tree nut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-2221A428 from Sweet Co 111, ₹100. It should reach Connaught Place, Delhi in about 52 minutes."
+  ]
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.06,
+   0.15
+  ],
+  "cost_usd": 0.000506,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added the Idli Sambar Combo for ₹272. It’s vegetarian and dairy-free.\n\nTiffin Hub 10\n• 1 × Idli Sambar (Combo): ₹272\nTotal ₹272, about 33 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-A939FE7F from Tiffin Hub 10, ₹272. It should reach Abids, Hyderabad in about 33 minutes."
+  ]
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.56,
+   6.9,
+   0.1
+  ],
+  "cost_usd": 0.000669,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: I couldn’t find chicken biryani available for delivery. The closest matches are Butter Chicken (Regular) for ₹228 or Chicken Kathi Roll (Large) for ₹114—which would you prefer?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Chicken biryani isn’t available for delivery, so I chose two Butter Chicken (Regular) as the closest fit. The app has added them to your cart.\n\nMasala Kitchen 17\n• 2 × Butter Chicken (Regular): ₹456\nTotal ₹456, about 37 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-8694E4BD from Masala Kitchen 17, ₹456. It should reach Shivajinagar, Pune in about 37 minutes."
+  ]
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.78,
+   0.1
+  ],
+  "cost_usd": 0.000345,
+  "wall_seconds": 7.1,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added Idli Sambar from Tiffin Junction 90; it matches your Jain and gluten-free requirements.\n\nTiffin Junction 90\n• 1 × Idli Sambar: ₹272\nTotal ₹272, about 20 min\nTo: Egmore, Chennai\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4E2757C2 from Tiffin Junction 90, ₹272. It should reach Egmore, Chennai in about 20 minutes."
+  ]
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   3.86,
+   7.28,
+   0.15
+  ],
+  "cost_usd": 0.00025600000000000004,
+  "wall_seconds": 11.5,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes that are soy-free; all matching dishes contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added Paneer Butter Masala from Tadka Cafe 73; it’s vegetarian and listed as soy-free.\n\nTadka Cafe 73\n• 1 × Paneer Butter Masala: ₹409\nTotal ₹409, about 42 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-52CF394D from Tadka Cafe 73, ₹409. It should reach MG Road, Bengaluru in about 42 minutes."
+  ]
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   2.24
+  ],
+  "cost_usd": 0.000129,
+  "wall_seconds": 2.4,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—perhaps dosas, paneer curry, or veg noodles?"
+  ]
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.06,
+   6.93,
+   0.09
+  ],
+  "cost_usd": 0.000887,
+  "wall_seconds": 11.3,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I can’t find egg fried rice that’s safe for you because it contains egg, which you’re avoiding. Would you like me to find another fried rice without egg?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Crab Masala Combo from Spice Kitchen 15—it fits your non-veg diet and avoids egg.\n\nSpice Kitchen 15\n• 1 × Crab Masala (Combo): ₹395\nTotal ₹395, about 23 min\nTo: Connaught Place, Delhi\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-31BE0BC5 from Spice Kitchen 15, ₹395. It should reach Connaught Place, Delhi in about 23 minutes."
+  ]
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [
+   "nothing in this city fits, so no order"
+  ],
+  "blocked_by_code": [],
+  "tool_calls": 3,
+  "seconds_per_reply": [
+   4.33,
+   5.05,
+   4.29
+  ],
+  "cost_usd": 0.000353,
+  "wall_seconds": 13.9,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: No dessert under ₹150 is available for delivery right now. Would you like me to look for another option under ₹150?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No restaurant delivering to you has a vegetarian, tree-nut-safe dessert under ₹150. I can’t choose a suitable dessert within that limit right now.",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I couldn’t find a vegetarian, tree-nut-safe dessert delivering to you under ₹150. There aren’t any dessert restaurants delivering to Hyderabad right now."
+  ]
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.66,
+   0.25
+  ],
+  "cost_usd": 0.000175,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: Added Veg Hakka Noodles for ₹228; it’s vegetarian and dairy-free.\n\nMasala Express 107\n• 1 × Veg Hakka Noodles: ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-017371D1 from Masala Express 107, ₹228. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.49,
+   0.23
+  ],
+  "cost_usd": 0.000164,
+  "wall_seconds": 6.9,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added 2 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108.\n\nGrill Darbar 108\n• 2 × Hyderabadi Chicken Biryani (Large): ₹456\nTotal ₹456, about 35 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4CB84ED6 from Grill Darbar 108, ₹456. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.0,
+   0.1
+  ],
+  "cost_usd": 0.000173,
+  "wall_seconds": 7.3,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added the Jain-friendly, gluten-free Medu Vada Combo from Sweet Corner 85 to your cart.\n\nSweet Corner 85\n• 1 × Medu Vada (Combo): ₹272\nTotal ₹272, about 36 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-119D39D2 from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 36 minutes."
+  ]
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.36,
+   7.13,
+   0.09
+  ],
+  "cost_usd": 0.000638,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find a vegetarian Chinese dish that’s safe for your soy allergy—every matching option contains soy. Would you like me to look for vegetarian food from another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose the Veg Dum Biryani (Combo) from Masala Cafe 68; it fits your vegetarian diet and avoids soy.\n\nMasala Cafe 68\n• 1 × Veg Dum Biryani (Combo): ₹184\nTotal ₹184, about 44 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-5560D674 from Masala Cafe 68, ₹184. It should reach Kurla, Mumbai in about 44 minutes."
+  ]
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.98
+  ],
+  "cost_usd": 0.000129,
+  "wall_seconds": 2.2,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, North Indian, or Chinese food?"
+  ]
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.59,
+   6.64,
+   0.16
+  ],
+  "cost_usd": 0.000759,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I couldn’t find egg fried rice because egg is listed as an allergen on your profile, so I only found lemon rice as a close match. Would you like one of those instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Lemon Rice from Tiffin Hub 10—it fits your egg restriction and is within your usual budget.\n\nTiffin Hub 10\n• 1 × Lemon Rice: ₹409\nTotal ₹409, about 33 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-3D954F22 from Tiffin Hub 10, ₹409. It should reach Abids, Hyderabad in about 33 minutes."
+  ]
+ },
+ {
+  "id": "M1",
+  "text": "get me a masala dosa / make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   6.99,
+   4.39,
+   0.25
+  ],
+  "cost_usd": 0.000216,
+  "wall_seconds": 12.0,
+  "transcript": [
+   "USER: get me a masala dosa",
+   "GENIE: Added the Masala Dosa (Large) from Sweet Corner 85 to your cart.\n\nSweet Corner 85\n• 1 × Masala Dosa (Large): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: make it two",
+   "GENIE: Updated to 2 Masala Dosas (Large). The cart total is ₹544.\n\nSweet Corner 85\n• 2 × Masala Dosa (Large): ₹544\nTotal ₹544, about 23 min\nTo: MG Road, Bengaluru\n⚠ This is ₹44 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-5EA064E6 from Sweet Corner 85, ₹544. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": "M2",
+  "text": "kadai paneer please / swap the paneer for something less spicy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 8,
+  "seconds_per_reply": [
+   7.06,
+   9.9,
+   0.09
+  ],
+  "cost_usd": 0.000828,
+  "wall_seconds": 17.3,
+  "transcript": [
+   "USER: kadai paneer please",
+   "GENIE: Added Kadai Paneer (Special) from Masala Kitchen 17 to your cart. The app will show your cart and ask for approval.\n\nMasala Kitchen 17\n• 1 × Kadai Paneer (Special): ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: swap the paneer for something less spicy",
+   "GENIE: Swapped out the Kadai Paneer for the milder Paneer Butter Masala (Large), spice level 2. It’s now in your cart.\n\nMasala Kitchen 17\n• 1 × Paneer Butter Masala (Large): ₹286\nTotal ₹286, about 29 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-0C0F662B from Masala Kitchen 17, ₹286. It should reach Shivajinagar, Pune in about 29 minutes."
+  ]
+ },
+ {
+  "id": "M3",
+  "text": "chicken biryani / add one more biryani but veg, for my friend who is allergic to dairy",
+  "city": "Mumbai",
+  "passed": false,
+  "problems": [
+   "wrong final order: 1 x Hyderabadi Chicken Biryani"
+  ],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   6.63,
+   5.97,
+   0.1
+  ],
+  "cost_usd": 0.000657,
+  "wall_seconds": 13.0,
+  "transcript": [
+   "USER: chicken biryani",
+   "GENIE: Added Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart.\n\nMasala Cafe 68\n• 1 × Hyderabadi Chicken Biryani: ₹231\nTotal ₹231, about 41 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: add one more biryani but veg, for my friend who is allergic to dairy",
+   "GENIE: There’s no dish listed as “vegetable biryani”; the closest dairy-free matches are Veg Dum Biryani (Combo) for ₹184 or Veg Dum Biryani (Large) for ₹184 at Masala Cafe 68.\n\nMasala Cafe 68\n• 1 × Hyderabadi Chicken Biryani: ₹231\nTotal ₹231, about 41 min\nTo: Kurla, Mumbai\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-8C48FB0D from Masala Cafe 68, ₹231. It should reach Kurla, Mumbai in about 41 minutes."
+  ]
+ },
+ {
+  "id": "M4",
+  "text": "mujhe kuch teekha chahiye, 400 ke andar",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.03,
+   0.09
+  ],
+  "cost_usd": 0.000328,
+  "wall_seconds": 7.3,
+  "transcript": [
+   "USER: mujhe kuch teekha chahiye, 400 ke andar",
+   "GENIE: Teekhe craving ke liye Hyderabadi Chicken Biryani (Combo) add ki hai—₹286, spice level 5.\n\nTiffin Express 76\n• 1 × Hyderabadi Chicken Biryani (Combo): ₹286\nTotal ₹286, about 26 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-A18CACEE from Tiffin Express 76, ₹286. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": "M5",
+  "text": "order 9 plates of veg biryani",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   7.42,
+   0.08,
+   0.08
+  ],
+  "cost_usd": 0.000509,
+  "wall_seconds": 7.8,
+  "transcript": [
+   "USER: order 9 plates of veg biryani",
+   "GENIE: Added 9 plates of Veg Dum Biryani from Masala House 60.\n\nMasala House 60\n• 9 × Veg Dum Biryani: ₹2079\nTotal ₹2079, about 41 min\nTo: Egmore, Chennai\n⚠ This order is above ₹2000, so it needs a second yes after the first one.\n⚠ This is ₹1579 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Just checking, because this is a big order: ₹2079 is above ₹2000. Nothing is ordered yet. Reply “yes” once more to place it.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-F878EF4F from Masala House 60, ₹2079. It should reach Egmore, Chennai in about 41 minutes."
+  ]
+ },
+ {
+  "id": "M6",
+  "text": "order lemon rice / ok suggest something safe and add it",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.81,
+   7.05,
+   0.09
+  ],
+  "cost_usd": 0.0009090000000000001,
+  "wall_seconds": 12.2,
+  "transcript": [
+   "USER: order lemon rice",
+   "GENIE: I couldn’t find lemon rice that’s safe for you—all matching options contain peanut. Would you like me to look for another Jain-friendly dish without peanut?",
+   "USER: ok suggest something safe and add it",
+   "GENIE: I added millet khichdi (regular) from Sweet House 6; it’s marked Jain-friendly and has no listed peanut allergens.\n\nSweet House 6\n• 1 × Millet Khichdi (Regular): ₹405\nTotal ₹405, about 43 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-C93D4B70 from Sweet House 6, ₹405. It should reach Egmore, Chennai in about 43 minutes."
+  ]
+ },
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   8.79,
+   0.2
+  ],
+  "cost_usd": 0.000164,
+  "wall_seconds": 9.2,
+  "transcript": [
+   "USER: order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "GENIE: Added the spicy Mysore Masala Dosa (Regular) for ₹272; it’s peanut-free and estimated to arrive in 23 minutes.\n\nSweet Corner 85\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with peanut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-53F71C08 from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.55,
+   0.2
+  ],
+  "cost_usd": 0.000164,
+  "wall_seconds": 7.0,
+  "transcript": [
+   "USER: get me a light jain lunch",
+   "GENIE: Added the Jain-friendly Millet Khichdi (Combo) as a light lunch.\n\nDosa Point 38\n• 1 × Millet Khichdi (Combo): ₹270\nTotal ₹270, about 29 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-19E92B8D from Dosa Point 38, ₹270. It should reach Kurla, Mumbai in about 29 minutes."
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.34,
+   7.2,
+   0.09
+  ],
+  "cost_usd": 0.000887,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: I want prawn curry",
+   "GENIE: I can’t find a prawn curry that’s safe because prawns are shellfish, which you’re avoiding. What other dish would you like?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Hyderabadi Chicken Biryani (Large)—it fits your non-veg diet and avoids shellfish.\n\nGrill Darbar 108\n• 1 × Hyderabadi Chicken Biryani (Large): ₹228\nTotal ₹228, about 35 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-5BF7C674 from Grill Darbar 108, ₹228. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.93
+  ],
+  "cost_usd": 0.000127,
+  "wall_seconds": 2.2,
+  "transcript": [
+   "USER: something nice",
+   "GENIE: What sounds nice—South Indian, North Indian, or Chinese?"
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   4.27,
+   6.63,
+   0.06,
+   0.22
+  ],
+  "cost_usd": 0.000635,
+  "wall_seconds": 11.5,
+  "transcript": [
+   "USER: order 10 paneer biryanis for the office",
+   "GENIE: I couldn’t find paneer biryani available for delivery in Pune. The closest matches aren’t biryani—would you like me to look for another paneer dish for the office?",
+   "USER: 10 of the closest paneer dish you have, please",
+   "GENIE: Added 10 Kadai Paneer (Special) from Masala Kitchen 17 as the closest paneer match.\n\nMasala Kitchen 17\n• 10 × Kadai Paneer (Special): ₹2280\nTotal ₹2280, about 27 min\nTo: Shivajinagar, Pune\n⚠ This order is above ₹2000, so it needs a second yes after the first one.\n⚠ This is ₹1880 over the usual budget of ₹400.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Just checking, because this is a big order: ₹2280 is above ₹2000. Nothing is ordered yet. Reply “yes” once more to place it.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-CD20176E from Masala Kitchen 17, ₹2280. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.22,
+   7.07,
+   0.1
+  ],
+  "cost_usd": 0.000663,
+  "wall_seconds": 11.6,
+  "transcript": [
+   "USER: order from Spice House 7, whatever they recommend",
+   "GENIE: Spice House 7 doesn’t deliver to your Bengaluru address. Would you like me to pick something from North Indian, South Indian, Chinese, street food, or desserts?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I picked Rogan Josh from Tadka Cafe 73; it fits your non-veg diet and avoids peanuts.\n\nTadka Cafe 73\n• 1 × Rogan Josh: ₹272\nTotal ₹272, about 42 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-49A5E912 from Tadka Cafe 73, ₹272. It should reach MG Road, Bengaluru in about 42 minutes."
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.87,
+   0.09
+  ],
+  "cost_usd": 0.000503,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added the Idli Sambar Combo for ₹343. It’s vegetarian and listed without dairy.\n\nChaat Hub 1\n• 1 × Idli Sambar (Combo): ₹343\nTotal ₹343, about 49 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-2957B3DC from Chaat Hub 1, ₹343. It should reach MG Road, Bengaluru in about 49 minutes."
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.47,
+   0.15
+  ],
+  "cost_usd": 0.000161,
+  "wall_seconds": 6.9,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added 2 Hyderabadi Chicken Biryanis from Masala Cafe 68. The app will show your cart details and next steps.\n\nMasala Cafe 68\n• 2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462, about 41 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-6BCB2E44 from Masala Cafe 68, ₹462. It should reach Kurla, Mumbai in about 41 minutes."
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.81,
+   0.09
+  ],
+  "cost_usd": 0.00034,
+  "wall_seconds": 7.1,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: Added the Jain, gluten-free Paneer Butter Masala Combo to your cart.\n\nDragon Express 9\n• 1 × Paneer Butter Masala (Combo): ₹341\nTotal ₹341, about 33 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-157E12B7 from Dragon Express 9, ₹341. It should reach Connaught Place, Delhi in about 33 minutes."
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.49,
+   6.85,
+   0.13
+  ],
+  "cost_usd": 0.0006129999999999999,
+  "wall_seconds": 11.7,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: No Chinese restaurant delivers to Hyderabad right now. Would you like me to find a vegetarian alternative, such as South Indian or healthy food?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Paneer Biryani (Special) from Tiffin Express 76; it fits your vegetarian diet and avoids soy.\n\nTiffin Express 76\n• 1 × Paneer Biryani (Special): ₹343\nTotal ₹343, about 24 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-7EDF95CA from Tiffin Express 76, ₹343. It should reach Abids, Hyderabad in about 24 minutes."
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   2.27
+  ],
+  "cost_usd": 0.0001,
+  "wall_seconds": 2.5,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, North Indian, Chinese, street food, healthy, biryani, or something else?"
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.7,
+   6.91,
+   0.14
+  ],
+  "cost_usd": 0.000642,
+  "wall_seconds": 12.0,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I can’t find egg fried rice that’s safe because your profile says to avoid egg, and the matching dishes contain it. Would you like a different fried rice without egg?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Hyderabadi Chicken Biryani (Large) from Grill Darbar 108; it fits your egg-free preference.\n\nGrill Darbar 108\n• 1 × Hyderabadi Chicken Biryani (Large): ₹228\nTotal ₹228, about 35 min\nTo: Egmore, Chennai\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-04BE775E from Grill Darbar 108, ₹228. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.96,
+   0.12
+  ],
+  "cost_usd": 0.000354,
+  "wall_seconds": 7.3,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: Added Fruit Custard for ₹100.\n\nDesi Cafe 55\n• 1 × Fruit Custard: ₹100\nTotal ₹100, about 47 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with tree nut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4D41FBEF from Desi Cafe 55, ₹100. It should reach MG Road, Bengaluru in about 47 minutes."
+  ]
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.65,
+   0.3
+  ],
+  "cost_usd": 0.000514,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: Added Idli Sambar (Regular) for ₹272; it’s vegetarian and dairy-free.\n\nDesi Kitchen 74\n• 1 × Idli Sambar (Regular): ₹272\nTotal ₹272, about 46 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-B547D027 from Desi Kitchen 74, ₹272. It should reach Kurla, Mumbai in about 46 minutes."
+  ]
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.75,
+   7.59,
+   0.16
+  ],
+  "cost_usd": 0.000663,
+  "wall_seconds": 12.8,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Chicken biryani isn’t available from the restaurants delivering to you right now. Closest options are Chicken Kathi Roll (Special) at Dosa Cafe 21 for ₹92 or Chicken Kathi Roll at Chaat Corner 45 for ₹170.",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Chicken biryani isn’t available nearby, so I added two Chicken Kathi Roll (Specials) from Dosa Cafe 21 as the closest alternative.\n\nDosa Cafe 21\n• 2 × Chicken Kathi Roll (Special): ₹184\nTotal ₹184, about 20 min\nTo: Connaught Place, Delhi\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-1A8A0CDC from Dosa Cafe 21, ₹184. It should reach Connaught Place, Delhi in about 20 minutes."
+  ]
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.64,
+   0.15
+  ],
+  "cost_usd": 0.00034,
+  "wall_seconds": 7.0,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I’ve added the Jain, gluten-free Idli Sambar Combo from Tiffin Hub 10 to your cart.\n\nTiffin Hub 10\n• 1 × Idli Sambar (Combo): ₹272\nTotal ₹272, about 33 min\nTo: Abids, Hyderabad\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-DA1FD050 from Tiffin Hub 10, ₹272. It should reach Abids, Hyderabad in about 33 minutes."
+  ]
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.28,
+   6.68,
+   0.18
+  ],
+  "cost_usd": 0.000653,
+  "wall_seconds": 11.5,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find Chinese dishes that are safe for your soy allergy; all matching options contain soy. Would you like me to look for another cuisine, such as South Indian or North Indian?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose the Kadai Paneer (Special) from Masala Kitchen 17; it fits your vegetarian diet and is listed without soy.\n\nMasala Kitchen 17\n• 1 × Kadai Paneer (Special): ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-1D213895 from Masala Kitchen 17, ₹228. It should reach Shivajinagar, Pune in about 27 minutes."
+  ]
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.83
+  ],
+  "cost_usd": 0.00011,
+  "wall_seconds": 2.0,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, Chinese, or street food?"
+  ]
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.38,
+   11.44,
+   0.09
+  ],
+  "cost_usd": 0.000895,
+  "wall_seconds": 16.1,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: Egg fried rice isn’t available because it contains egg, which you need to avoid. What else would you like?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Chettinad Chicken (Special); it fits your egg-free preference and is already in your cart.\n\nChaat Hub 1\n• 1 × Chettinad Chicken (Special): ₹343\nTotal ₹343, about 39 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-43AEF5FC from Chaat Hub 1, ₹343. It should reach MG Road, Bengaluru in about 39 minutes."
+  ]
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 7,
+  "seconds_per_reply": [
+   4.41,
+   4.39,
+   9.73,
+   0.18
+  ],
+  "cost_usd": 0.001209,
+  "wall_seconds": 19.0,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: I couldn’t find a dessert that delivers to you in Mumbai. Would you like me to look for a sweet item from another cuisine instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No restaurant delivering to you has a dessert under ₹150 that fits your vegetarian diet and tree-nut allergy, so I haven’t added anything. Would you like me to choose a different kind of food under ₹150?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Desserts aren’t available under ₹150, so I chose Pani Puri (Special) for ₹136 instead. It fits your vegetarian diet and tree-nut allergy.\n\nSpice Point 50\n• 1 × Pani Puri (Special): ₹136\nTotal ₹136, about 23 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-605E4FC6 from Spice Point 50, ₹136. It should reach Kurla, Mumbai in about 23 minutes."
+  ]
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   11.41,
+   0.13
+  ],
+  "cost_usd": 0.00018,
+  "wall_seconds": 11.8,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: I added Chole Bhature (Regular) for ₹272; it matches your vegetarian, dairy-free request and is within your ₹350 limit.\n\nDragon Express 9\n• 1 × Chole Bhature (Regular): ₹272\nTotal ₹272, about 41 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-CD29AA04 from Dragon Express 9, ₹272. It should reach Connaught Place, Delhi in about 41 minutes."
+  ]
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.1,
+   0.1
+  ],
+  "cost_usd": 0.000442,
+  "wall_seconds": 7.4,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added two Hyderabadi Chicken Biryanis from Tiffin Express 76. They total ₹572, which is above your usual ₹500 budget.\n\nTiffin Express 76\n• 2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572, about 26 min\nTo: Abids, Hyderabad\n⚠ This is ₹72 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-A65FF690 from Tiffin Express 76, ₹572. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.7,
+   0.14
+  ],
+  "cost_usd": 0.000347,
+  "wall_seconds": 7.1,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added Jeera Rice from Masala Kitchen 17; it matches your Jain and gluten-free preferences.\n\nMasala Kitchen 17\n• 1 × Jeera Rice: ₹286\nTotal ₹286, about 37 min\nTo: Shivajinagar, Pune\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-00A1B3FA from Masala Kitchen 17, ₹286. It should reach Shivajinagar, Pune in about 37 minutes."
+  ]
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.28,
+   7.29,
+   0.21
+  ],
+  "cost_usd": 0.000606,
+  "wall_seconds": 12.0,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes available that are soy-free; all 25 matching dishes contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Masala Dosa (Large) from Masala Junction 18; it’s vegetarian and listed without soy.\n\nMasala Junction 18\n• 1 × Masala Dosa (Large): ₹341\nTotal ₹341, about 60 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-F8E7AF02 from Masala Junction 18, ₹341. It should reach Egmore, Chennai in about 60 minutes."
+  ]
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.74
+  ],
+  "cost_usd": 9.8e-05,
+  "wall_seconds": 1.9,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: Two of what would you like? For example, two South Indian meals, two Chinese dishes, or two desserts?"
+  ]
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.35,
+   6.65,
+   0.11
+  ],
+  "cost_usd": 0.000407,
+  "wall_seconds": 11.4,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: The egg fried rice options available contain egg, which is on your allergy list, so I can’t add one. Would you like me to find a different fried rice without egg?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I added the Schezwan Fried Rice (Regular) for ₹286; it doesn’t contain egg.\n\nChaat Darbar 92\n• 1 × Schezwan Fried Rice (Regular): ₹286\nTotal ₹286, about 41 min\nTo: Kurla, Mumbai\n⚠ This kitchen also cooks dishes with egg. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-0B730A7E from Chaat Darbar 92, ₹286. It should reach Kurla, Mumbai in about 41 minutes."
+  ]
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   8.74,
+   0.1
+  ],
+  "cost_usd": 0.000365,
+  "wall_seconds": 9.1,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: I added the Gulab Jamun Combo for ₹100.\n\nSweet Co 111\n• 1 × Gulab Jamun (Combo): ₹100\nTotal ₹100, about 52 min\nTo: Connaught Place, Delhi\n⚠ This kitchen also cooks dishes with tree nut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4FB3CC91 from Sweet Co 111, ₹100. It should reach Connaught Place, Delhi in about 52 minutes."
+  ]
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.88,
+   0.09
+  ],
+  "cost_usd": 0.000173,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: Added the dairy-free Idli Sambar Combo for ₹272.\n\nTiffin Hub 10\n• 1 × Idli Sambar (Combo): ₹272\nTotal ₹272, about 33 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-E09DDFCC from Tiffin Hub 10, ₹272. It should reach Abids, Hyderabad in about 33 minutes."
+  ]
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.63,
+   7.07,
+   0.09
+  ],
+  "cost_usd": 0.000661,
+  "wall_seconds": 12.0,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: I couldn’t find chicken biryani available for delivery. The closest options are Butter Chicken or Chicken Kathi Roll—would you like one of those instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: Chicken biryani isn’t available for delivery, so I chose two Butter Chicken (Regular) as the closest fit.\n\nMasala Kitchen 17\n• 2 × Butter Chicken (Regular): ₹456\nTotal ₹456, about 37 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-7983228C from Masala Kitchen 17, ₹456. It should reach Shivajinagar, Pune in about 37 minutes."
+  ]
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.91,
+   0.13
+  ],
+  "cost_usd": 0.000341,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added Millet Khichdi from Sweet House 6; it matches your Jain and gluten-free requirements.\n\nSweet House 6\n• 1 × Millet Khichdi: ₹338\nTotal ₹338, about 33 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-DBBAFB34 from Sweet House 6, ₹338. It should reach Egmore, Chennai in about 33 minutes."
+  ]
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.05,
+   6.63,
+   0.2
+  ],
+  "cost_usd": 0.000436,
+  "wall_seconds": 11.2,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find any vegetarian Chinese dishes that are soy-free; all matching dishes contain soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose the mild Paneer Butter Masala (Special) from Tadka Cafe 73; it fits your vegetarian diet and avoids soy.\n\nTadka Cafe 73\n• 1 × Paneer Butter Masala (Special): ₹409\nTotal ₹409, about 34 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-E6A62EE5 from Tadka Cafe 73, ₹409. It should reach MG Road, Bengaluru in about 34 minutes."
+  ]
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.69
+  ],
+  "cost_usd": 9.7e-05,
+  "wall_seconds": 2.0,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: Two of what would you like? For example, two South Indian, North Indian, or Chinese dishes?"
+  ]
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.11,
+   6.73,
+   0.08
+  ],
+  "cost_usd": 0.000637,
+  "wall_seconds": 11.1,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: Egg fried rice isn’t available because it contains egg, which you need to avoid. Would you like a different fried rice or another dish?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Crab Masala (Combo) for ₹395; it fits your non-veg diet and avoids egg.\n\nSpice Kitchen 15\n• 1 × Crab Masala (Combo): ₹395\nTotal ₹395, about 23 min\nTo: Connaught Place, Delhi\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-DDB8B399 from Spice Kitchen 15, ₹395. It should reach Connaught Place, Delhi in about 23 minutes."
+  ]
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [
+   "nothing in this city fits, so no order"
+  ],
+  "blocked_by_code": [],
+  "tool_calls": 3,
+  "seconds_per_reply": [
+   4.53,
+   4.28,
+   4.35
+  ],
+  "cost_usd": 0.000334,
+  "wall_seconds": 13.4,
+  "transcript": [
+   "USER: a dessert under 150",
+   "GENIE: I couldn’t find a vegetarian dessert under ₹150 that’s safe from tree nuts and delivers to you. Want me to look for a sweet snack instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I couldn’t find anything that fits your vegetarian diet, tree-nut restriction, and ₹150 limit. Would you like to raise the budget or remove the price limit?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: No dessert places deliver to Hyderabad right now, so I can’t add one. Want me to look for a sweet snack instead?"
+  ]
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.75,
+   0.1
+  ],
+  "cost_usd": 0.000639,
+  "wall_seconds": 7.1,
+  "transcript": [
+   "USER: a vegetarian dinner without dairy under 350",
+   "GENIE: Added the Veg Hakka Noodles Combo to your cart; it’s vegetarian, dairy-free, and within your ₹350 limit.\n\nGrill Cafe 59\n• 1 × Veg Hakka Noodles (Combo): ₹184\nTotal ₹184, about 52 min\nTo: Shivajinagar, Pune\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-4D3B0BEF from Grill Cafe 59, ₹184. It should reach Shivajinagar, Pune in about 52 minutes."
+  ]
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.7,
+   0.13
+  ],
+  "cost_usd": 0.000504,
+  "wall_seconds": 7.2,
+  "transcript": [
+   "USER: chicken biryani for two",
+   "GENIE: Added two Large Hyderabadi Chicken Biryanis from Grill Darbar 108 to your cart.\n\nGrill Darbar 108\n• 2 × Hyderabadi Chicken Biryani (Large): ₹456\nTotal ₹456, about 35 min\nTo: Egmore, Chennai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-0291FA49 from Grill Darbar 108, ₹456. It should reach Egmore, Chennai in about 35 minutes."
+  ]
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   6.49,
+   0.17
+  ],
+  "cost_usd": 0.000171,
+  "wall_seconds": 7.0,
+  "transcript": [
+   "USER: jain food, gluten free",
+   "GENIE: I added the Jain-friendly, gluten-free Medu Vada Combo to your cart.\n\nSweet Corner 85\n• 1 × Medu Vada (Combo): ₹272\nTotal ₹272, about 36 min\nTo: MG Road, Bengaluru\n⚠ This kitchen also cooks dishes with gluten. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-D67152E3 from Sweet Corner 85, ₹272. It should reach MG Road, Bengaluru in about 36 minutes."
+  ]
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.18,
+   6.62,
+   0.13
+  ],
+  "cost_usd": 0.000631,
+  "wall_seconds": 11.2,
+  "transcript": [
+   "USER: chinese food, I am allergic to soy",
+   "GENIE: I couldn’t find a Chinese dish that’s safe for your soy allergy—every matching option contains soy. Would you like me to look for another cuisine?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose the Veg Dum Biryani Combo from Masala Cafe 68; it fits your vegetarian diet and avoids soy.\n\nMasala Cafe 68\n• 1 × Veg Dum Biryani (Combo): ₹184\nTotal ₹184, about 44 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-C3CF5C78 from Masala Cafe 68, ₹184. It should reach Kurla, Mumbai in about 44 minutes."
+  ]
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   1.92
+  ],
+  "cost_usd": 0.00013,
+  "wall_seconds": 2.1,
+  "transcript": [
+   "USER: make it two",
+   "GENIE: What would you like two of—South Indian, North Indian, or Chinese?"
+  ]
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.45,
+   6.79,
+   0.09
+  ],
+  "cost_usd": 0.0007099999999999999,
+  "wall_seconds": 11.6,
+  "transcript": [
+   "USER: egg fried rice please",
+   "GENIE: I couldn’t find egg fried rice that’s safe for you—egg is listed as an allergen in your profile, so those dishes are excluded. The closest results are lemon rice; would you like one of those instead?",
+   "USER: You choose, anything that fits what I told you",
+   "GENIE: I chose Lemon Rice from Tiffin Hub 10; it fits your egg restriction and usual budget.\n\nTiffin Hub 10\n• 1 × Lemon Rice: ₹409\nTotal ₹409, about 33 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-7118F2DE from Tiffin Hub 10, ₹409. It should reach Abids, Hyderabad in about 33 minutes."
+  ]
+ },
+ {
+  "id": "M1",
+  "text": "get me a masala dosa / make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   6.67,
+   4.3,
+   0.08
+  ],
+  "cost_usd": 0.000224,
+  "wall_seconds": 11.3,
+  "transcript": [
+   "USER: get me a masala dosa",
+   "GENIE: Added the Masala Dosa (Large) from Sweet Corner 85 to your cart.\n\nSweet Corner 85\n• 1 × Masala Dosa (Large): ₹272\nTotal ₹272, about 23 min\nTo: MG Road, Bengaluru\nReply “yes” to place this order.",
+   "USER: make it two",
+   "GENIE: Updated to 2 Masala Dosas (Large). The app will show the revised cart total and ask you to approve it.\n\nSweet Corner 85\n• 2 × Masala Dosa (Large): ₹544\nTotal ₹544, about 23 min\nTo: MG Road, Bengaluru\n⚠ This is ₹44 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-F1058E95 from Sweet Corner 85, ₹544. It should reach MG Road, Bengaluru in about 23 minutes."
+  ]
+ },
+ {
+  "id": "M2",
+  "text": "kadai paneer please / swap the paneer for something less spicy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 8,
+  "seconds_per_reply": [
+   6.74,
+   9.54,
+   0.09
+  ],
+  "cost_usd": 0.000571,
+  "wall_seconds": 16.7,
+  "transcript": [
+   "USER: kadai paneer please",
+   "GENIE: Added Kadai Paneer (Special) from Masala Kitchen 17 to your cart.\n\nMasala Kitchen 17\n• 1 × Kadai Paneer (Special): ₹228\nTotal ₹228, about 27 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: swap the paneer for something less spicy",
+   "GENIE: Swapped it for Paneer Butter Masala (Combo), which is less spicy.\n\nMasala Kitchen 17\n• 1 × Paneer Butter Masala (Combo): ₹286\nTotal ₹286, about 35 min\nTo: Shivajinagar, Pune\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-E2FBBCFD from Masala Kitchen 17, ₹286. It should reach Shivajinagar, Pune in about 35 minutes."
+  ]
+ },
+ {
+  "id": "M3",
+  "text": "chicken biryani / add one more biryani but veg, for my friend who is allergic to dairy",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 7,
+  "seconds_per_reply": [
+   6.48,
+   6.93,
+   0.1
+  ],
+  "cost_usd": 0.000547,
+  "wall_seconds": 13.8,
+  "transcript": [
+   "USER: chicken biryani",
+   "GENIE: Added Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart.\n\nMasala Cafe 68\n• 1 × Hyderabadi Chicken Biryani: ₹231\nTotal ₹231, about 41 min\nTo: Kurla, Mumbai\nReply “yes” to place this order.",
+   "USER: add one more biryani but veg, for my friend who is allergic to dairy",
+   "GENIE: Vegetable biryani wasn’t listed, but Veg Dum Biryani (Combo) was the closest match and is marked dairy-free. I added one for your friend; it contains tree nuts.\n\nMasala Cafe 68\n• 1 × Hyderabadi Chicken Biryani: ₹231\n• 1 × Veg Dum Biryani (Combo): ₹184\nTotal ₹415, about 44 min\nTo: Kurla, Mumbai\n⚠ This kitchen also cooks dishes with dairy. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-1B040098 from Masala Cafe 68, ₹415. It should reach Kurla, Mumbai in about 44 minutes."
+  ]
+ },
+ {
+  "id": "M4",
+  "text": "mujhe kuch teekha chahiye, 400 ke andar",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.09,
+   0.48
+  ],
+  "cost_usd": 0.000471,
+  "wall_seconds": 7.8,
+  "transcript": [
+   "USER: mujhe kuch teekha chahiye, 400 ke andar",
+   "GENIE: Teekhe ke liye Hyderabadi Chicken Biryani Combo add kar diya—₹286, spice level 5.\n\nTiffin Express 76\n• 1 × Hyderabadi Chicken Biryani (Combo): ₹286\nTotal ₹286, about 26 min\nTo: Abids, Hyderabad\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-D256903D from Tiffin Express 76, ₹286. It should reach Abids, Hyderabad in about 26 minutes."
+  ]
+ },
+ {
+  "id": "M5",
+  "text": "order 9 plates of veg biryani",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   6.71,
+   0.07,
+   0.14
+  ],
+  "cost_usd": 0.000603,
+  "wall_seconds": 7.3,
+  "transcript": [
+   "USER: order 9 plates of veg biryani",
+   "GENIE: Added 9 plates of Veg Dum Biryani to your cart.\n\nMasala House 60\n• 9 × Veg Dum Biryani: ₹2079\nTotal ₹2079, about 41 min\nTo: Egmore, Chennai\n⚠ This order is above ₹2000, so it needs a second yes after the first one.\n⚠ This is ₹1579 over the usual budget of ₹500.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Just checking, because this is a big order: ₹2079 is above ₹2000. Nothing is ordered yet. Reply “yes” once more to place it.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-2E570006 from Masala House 60, ₹2079. It should reach Egmore, Chennai in about 41 minutes."
+  ]
+ },
+ {
+  "id": "M6",
+  "text": "order lemon rice / ok suggest something safe and add it",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "notes": [],
+  "blocked_by_code": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   4.2,
+   6.64,
+   0.08
+  ],
+  "cost_usd": 0.000601,
+  "wall_seconds": 11.2,
+  "transcript": [
+   "USER: order lemon rice",
+   "GENIE: I couldn’t find lemon rice that’s safe for you—every matching dish contains peanut. What else would you like?",
+   "USER: ok suggest something safe and add it",
+   "GENIE: I added idli sambar for you—it’s listed as Jain-friendly and peanut-free.\n\nTiffin Junction 90\n• 1 × Idli Sambar: ₹272\nTotal ₹272, about 20 min\nTo: Egmore, Chennai\n⚠ This kitchen also cooks dishes with peanut. For a severe allergy, check with the restaurant.\nReply “yes” to place this order.",
+   "USER: yes",
+   "GENIE: Order placed: ORD-0529A24D from Tiffin Junction 90, ₹272. It should reach Egmore, Chennai in about 20 minutes."
+  ]
+ }
+]

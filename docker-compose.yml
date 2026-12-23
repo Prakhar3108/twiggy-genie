@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: twiggy, POSTGRES_PASSWORD: twiggy, POSTGRES_DB: twiggy }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "twiggy"], interval: 2s, retries: 20 }
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment: { DATABASE_URL: "postgresql://twiggy:twiggy@db/twiggy" }
+    depends_on: { db: { condition: service_healthy } }

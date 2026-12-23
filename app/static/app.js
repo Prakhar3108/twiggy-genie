@@ -1,0 +1,289 @@
+"use strict";
+// Every string from the server goes in as text, never as HTML.
+const $ = (id) => document.getElementById(id);
+const el = (tag, text = "", cls = "") => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
+let token = sessionStorage.getItem("token");
+let thread = sessionStorage.getItem("thread");
+let mode = "signup", options, me, spoken = false, tracking;
+
+async function api(path, { method = "GET", body } = {}) {
+  const reply = await fetch("/api" + path, {
+    method, headers: { "Content-Type": "application/json", ...(token && { Authorization: "Bearer " + token }) },
+    body: body && JSON.stringify(body),
+  });
+  if (reply.status === 401 && token) { signOut(); throw new Error("Please sign in again."); }
+  if (!reply.ok) {
+    const data = await reply.json().catch(() => ({}));
+    const detail = data.error?.message || (Array.isArray(data.detail) ? data.detail.map((d) => d.msg || d).join(". ") : data.detail);
+    throw new Error(detail || "Something went wrong. Try again.");
+  }
+  return reply;
+}
+
+// Reads a server-sent event stream. EventSource cannot send the Authorization header.
+async function* events(reply) {
+  const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (let buffer = ""; ;) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    buffer += value;
+    const parts = buffer.split("\n\n");
+    buffer = parts.pop();
+    for (const part of parts) if (part.startsWith("data: ")) yield JSON.parse(part.slice(6));
+  }
+}
+
+// --- Account ---
+function fillAreas() { $("account-form").area.replaceChildren(...options.cities[$("account-form").city.value].map((a) => new Option(a))); }
+
+function show(which) {
+  mode = which;
+  const form = $("account-form"), profile = which !== "login", account = which !== "profile";
+  $("account").hidden = false; $("shop").hidden = true;
+  $("profile-fields").hidden = !profile;
+  for (const name of ["email", "password"]) { form[name].disabled = !account; form[name].parentElement.hidden = !account; }
+  $("account-submit").textContent = { signup: "Create account", login: "Sign in", profile: "Save profile" }[which];
+  $("account-switch").textContent = { signup: "I already have an account", login: "Create an account", profile: "Back to chat" }[which];
+  $("account-error").textContent = "";
+}
+
+$("account-switch").onclick = () => (mode === "profile" ? enter() : show(mode === "login" ? "signup" : "login"));
+$("account-form").onsubmit = async (event) => {
+  event.preventDefault();
+  const f = event.target;
+  const profile = {
+    name: f.name.value, city: f.city.value, area: f.area.value, address: f.address.value, diet: f.diet.value, budget: Number(f.budget.value),
+    severe_allergy: f.severe.checked,
+    allergens: [...document.querySelectorAll("#allergens input:checked")].map((i) => i.value)
+      .concat(f.other.value.split(",").map((s) => s.trim()).filter(Boolean)),
+  };
+  const login = { email: f.email.value, password: f.password.value };
+  try {
+    if (mode === "profile") await api("/me", { method: "PUT", body: profile });
+    else {
+      const reply = await api("/auth/" + mode, { method: "POST", body: mode === "login" ? login : { ...login, ...profile } });
+      token = (await reply.json()).token;
+      sessionStorage.setItem("token", token);
+    }
+    f.password.value = "";
+    await enter();
+  } catch (error) { $("account-error").textContent = error.message; }
+};
+
+function signOut() {
+  sessionStorage.clear(); token = thread = null; tracking = null; clearInterval(watching);
+  $("group").replaceChildren(); $("group-form").hidden = false;
+  $("log").replaceChildren();
+  show("login");
+}
+
+async function enter() {
+  me = await (await api("/me")).json();
+  $("account").hidden = true; $("shop").hidden = false;
+  $("who").textContent = `${me.diet}${me.allergens.length ? ", no " + me.allergens.join(", ").replaceAll("_", " ") : ""} · ${me.address}`;
+  if (!$("log").children.length) say("genie", "Hi! What would you like to eat? You can write in English or Hinglish.");
+  showCart(await (await api("/cart")).json());
+  const [latest] = await (await api("/orders")).json();
+  if (latest) track(latest);
+  refreshGroup().catch(() => {});
+  $("text").focus();
+}
+
+// --- Chat ---
+function say(who, text) {
+  const node = el("div", text, "msg " + who);
+  $("log").append(node); node.scrollIntoView({ block: "end" });
+  return node;
+}
+
+function traceLine(e) {
+  const args = Object.entries(e.arguments).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`).join("; ");
+  return el("li", `${e.by === "app" ? "App" : "Genie"} → ${e.name}(${args}): ${e.summary}`, e.ok ? "" : "refused");
+}
+
+async function send(text) {
+  say("user", text);
+  $("send").disabled = true;
+  const trace = el("details", "", "trace"), list = el("ul"), title = el("summary", "Working…");
+  trace.append(title, list); $("log").append(trace);
+  const bubble = say("genie", "…");
+  let streamed = "", steps = 0;
+  try {
+    for await (const e of events(await api("/chat", { method: "POST", body: { text, thread_id: thread } }))) {
+      if (e.type === "thread") sessionStorage.setItem("thread", (thread = e.thread_id));
+      else if (e.type === "token") bubble.textContent = (streamed += e.text);
+      else if (e.type === "tool_start") { title.textContent = e.name.replaceAll("_", " ") + "…"; streamed = ""; }
+      else if (e.type === "tool_end") { list.append(traceLine(e)); steps++; }
+      else if (e.type === "cart") showCart(e.cart);
+      else if (e.type === "order") track(e.order);
+      else if (e.type === "group") showGroup(e.group);
+      else if (e.type === "done") {
+        bubble.textContent = e.message;
+        title.textContent = `${steps} step${steps === 1 ? "" : "s"}, ${e.metrics.seconds}s`;
+        if (!steps) trace.remove();
+        if (spoken) speak(e.message);
+      }
+      bubble.scrollIntoView({ block: "end" });
+    }
+  } catch (error) { bubble.textContent = error.message; trace.remove(); }
+  spoken = false; $("send").disabled = false; $("text").focus();
+}
+
+$("composer").onsubmit = (event) => {
+  event.preventDefault();
+  const text = $("text").value.trim();
+  if (!text || $("send").disabled) return;
+  $("text").value = ""; send(text);
+};
+
+// --- Cart and live order ---
+function showCart(cart) {
+  if (!cart.items.length) return $("cart").replaceChildren(el("p", "Empty."));
+  const list = el("ul");
+  for (const i of cart.items) list.append(el("li", `${i.quantity} × ${i.name}: ₹${i.line_total}`));
+  $("cart").replaceChildren(el("p", cart.restaurant.name), list, el("p", `Total ₹${cart.total}`),
+    ...(cart.over_budget ? [el("p", `Over your usual ₹${cart.budget}.`)] : []), ...cart.problems.map((p) => el("p", p, "refused")));
+}
+
+function showOrder(o) {
+  const nodes = [el("p", `${o.order_id}: ${o.status.replaceAll("_", " ").toLowerCase()}`), el("p", `${o.restaurant}, ₹${o.total}`)];
+  if (o.eta_minutes) nodes.push(el("p", `About ${o.eta_minutes} min to go`));
+  if (o.can_cancel) {
+    const button = el("button", "Cancel order");
+    button.onclick = async () => { button.disabled = true; try { track(await (await api(`/orders/${o.order_id}/cancel`, { method: "POST" })).json()); } catch (e) { button.replaceWith(el("p", e.message, "refused")); } };
+    nodes.push(button);
+  }
+  $("order").replaceChildren(...nodes);
+}
+
+async function track(order) {
+  showOrder(order);
+  if (tracking === order.order_id || ["DELIVERED", "CANCELLED"].includes(order.status)) return;
+  tracking = order.order_id;
+  let last = order.status;
+  try {
+    for await (const now of events(await api(`/orders/${order.order_id}/events`))) {
+      if (tracking !== order.order_id) return;
+      showOrder(now);
+      if (now.status !== last) say("genie", `Order update: ${now.status.replaceAll("_", " ").toLowerCase()}.`);
+      last = now.status;
+    }
+  } catch { /* the page shows the last known status; reloading resumes tracking */ }
+  if (tracking === order.order_id) tracking = null;
+}
+
+// --- Group orders. The host only ever receives names and dishes. ---
+let watching;
+const link = (g) => location.origin + g.path;
+
+function showGroup(g) {
+  $("group-form").hidden = !["ordered", "expired"].includes(g.status);
+  const nodes = [el("p", g.title), el("p", link(g), "link-text")];
+  const copy = el("button", "Copy link"); copy.type = "button";
+  copy.onclick = async () => { await navigator.clipboard.writeText(link(g)); copy.textContent = "Copied"; };
+  nodes.push(copy, el("p", g.answered.length ? `Answered: ${g.answered.join(", ")}` : "Nobody has answered yet."));
+  if (g.waiting_for.length) nodes.push(el("p", `Waiting for: ${g.waiting_for.join(", ")}`));
+  if (["collecting", "planned"].includes(g.status)) {
+    const button = el("button", "Find a place for everyone"); button.type = "button"; button.id = "plan";
+    button.onclick = () => planGroup({ start_over: false });
+    nodes.push(button);
+  }
+  const old = $("plan-box"), box = old && old.dataset.group === g.group ? old : el("div");
+  box.id = "plan-box"; box.dataset.group = g.group;
+  if (g.status === "ordered" && g.order) { box.replaceChildren(el("p", `${g.order.order_id}: ${g.order.status.replaceAll("_", " ").toLowerCase()}`)); }
+  $("group").replaceChildren(...nodes, box);
+  clearInterval(watching);
+  if (["collecting", "planned"].includes(g.status)) watching = setInterval(() => refreshGroup().catch(() => {}), 4000);
+}
+
+async function refreshGroup() { if (token) showGroup(await (await api("/groups/latest")).json()); }
+
+async function planGroup(body) {
+  const box = $("plan-box");
+  box.replaceChildren(el("p", "Looking…"));
+  try { showPlan(await (await api("/groups/plan", { method: "POST", body })).json()); }
+  catch (error) { box.replaceChildren(el("p", error.message, "refused")); }
+}
+
+function showPlan(p, note) {
+  const box = $("plan-box"), people = el("ul");
+  for (const x of p.people) people.append(el("li", `${x.name}: ${x.dish}, ₹${x.price}${x.confirmed ? " ✓" : ""}`));
+  const yes = el("button", "Yes, order this"); yes.type = "button";
+  yes.onclick = () => placeGroup(p, p.confirmation_id, yes);
+  box.replaceChildren(...[note && el("p", note, "refused"), el("h3", p.restaurant), p.why && el("p", p.why), people,
+    el("p", `Total ₹${p.total}, about ${p.eta_minutes} min, to ${p.address}`), ...p.warnings.map((w) => el("p", w)), yes].filter(Boolean));
+  for (const other of p.other_places) {
+    const button = el("button", `Or ${other.restaurant}: ₹${other.total}, ${other.eta_minutes} min`, "link"); button.type = "button";
+    button.onclick = () => planGroup({ restaurant_id: other.restaurant_id });
+    box.append(button);
+  }
+}
+
+async function placeGroup(plan, id, button) {
+  button.disabled = true;
+  const reply = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ confirmation_id: id }) });
+  const data = await reply.json(), code = data.error?.code;
+  if (reply.ok) { track(data); $("plan-box").replaceChildren(el("p", `Ordered: ${data.order_id}`)); return refreshGroup(); }
+  if (code === "SECOND_CONFIRMATION_REQUIRED") {
+    button.textContent = `This is ₹${data.error.total}. Yes, I am sure`;
+    button.onclick = () => placeGroup(plan, data.error.confirmation_id, button);
+    button.disabled = false;
+  } else if (code === "ORDER_CHANGED" || code === "CONFIRMATION_EXPIRED") {
+    try { showPlan(await (await api("/groups/plan", { method: "POST", body: {} })).json(), `Not ordered. ${data.error.changes ? data.error.changes.join(", ") + "." : "The price check had expired."} Here is the current plan.`); }
+    catch (error) { $("plan-box").replaceChildren(el("p", error.message, "refused")); }
+  } else $("plan-box").replaceChildren(el("p", data.error?.message || "Something went wrong. Nothing was ordered.", "refused"));
+}
+
+$("group-form").onsubmit = async (event) => {
+  event.preventDefault();
+  const f = event.target;
+  try {
+    showGroup(await (await api("/groups", { method: "POST", body: {
+      title: f.title.value, people: f.people.value.split(",").map((s) => s.trim()).filter(Boolean), host_eats: f.eats.checked,
+      budget_per_person: Number(f.budget.value) || null, max_eta_minutes: Number(f.minutes.value) || null } })).json());
+  } catch (error) { $("group").replaceChildren(el("p", error.message, "refused")); }
+};
+
+// --- Voice, where the browser supports it ---
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Recognition) {
+  const mic = $("mic"), ears = new Recognition();
+  ears.lang = "en-IN"; mic.hidden = false;
+  mic.onclick = () => { try { ears.start(); mic.setAttribute("aria-pressed", "true"); mic.textContent = "Listening…"; } catch { ears.stop(); } };
+  ears.onend = () => { mic.setAttribute("aria-pressed", "false"); mic.textContent = "Speak"; };
+  ears.onresult = (e) => { if (!$("send").disabled) { spoken = true; send(e.results[0][0].transcript); } };
+}
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  const voice = new SpeechSynthesisUtterance(text.replaceAll("₹", "rupees ").replaceAll("×", ""));
+  voice.lang = "en-IN"; speechSynthesis.cancel(); speechSynthesis.speak(voice);
+}
+
+// --- Header buttons and start ---
+$("sign-out").onclick = signOut;
+$("new-chat").onclick = () => { sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); say("genie", "New chat. What would you like?"); };
+$("edit-profile").onclick = () => {
+  const f = $("account-form");
+  show("profile");
+  f.name.value = me.name; f.city.value = me.city; fillAreas(); f.diet.value = me.diet; f.budget.value = me.budget; f.severe.checked = me.severe_allergy;
+  const area = options.cities[me.city].find((a) => me.address.includes(`${a}, ${me.city}`));
+  if (area) { f.area.value = area; f.address.value = me.address.replace(`${area}, ${me.city}`, "").replace(/,\s*$/, ""); }
+  document.querySelectorAll("#allergens input").forEach((i) => { i.checked = me.allergens.includes(i.value); });
+  f.other.value = me.allergens.filter((a) => !options.allergens.includes(a)).join(", ");
+};
+$("copy-token").onclick = async (event) => {
+  await navigator.clipboard.writeText(token);
+  event.target.textContent = "Copied. Keep it private";
+  setTimeout(() => { event.target.textContent = "Copy MCP token"; }, 2500);
+};
+
+(async () => {
+  options = await (await api("/options")).json();
+  $("account-form").city.replaceChildren(...Object.keys(options.cities).map((c) => new Option(c)));
+  $("account-form").city.onchange = fillAreas; fillAreas();
+  for (const a of options.allergens) {
+    const label = el("label"), box = el("input"); box.type = "checkbox"; box.value = a;
+    label.append(box, " " + a.replaceAll("_", " ")); $("allergens").append(label);
+  }
+  if (token) await enter().catch(() => show("login")); else show("signup");
+})();

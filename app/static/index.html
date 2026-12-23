@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genie by Twiggy</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<section id="account">
+  <h1>Genie by Twiggy</h1>
+  <p>Order food by chatting. Nothing is ordered until you say yes.</p>
+  <form id="account-form">
+    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>Password <input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+    <fieldset id="profile-fields">
+      <label>Name <input name="name" maxlength="80" autocomplete="name"></label>
+      <label>City <select name="city"></select></label>
+      <label>Area <select name="area"></select></label>
+      <label>Flat, building, street <input name="address" maxlength="200" autocomplete="street-address"></label>
+      <label>Diet <select name="diet">
+        <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+        <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
+      <label>Usual budget (₹) <input name="budget" type="number" min="1" max="100000" value="500"></label>
+      <div id="allergens" role="group" aria-label="Allergies"></div>
+      <label class="check"><input name="severe" type="checkbox"> My allergy is severe: leave out kitchens that cook with it at all</label>
+      <label>Other allergies, separated by commas <input name="other"></label>
+    </fieldset>
+    <p id="account-error" role="alert"></p>
+    <button id="account-submit">Create account</button>
+    <button type="button" id="account-switch" class="link">I already have an account</button>
+  </form>
+</section>
+
+<main id="shop" hidden>
+  <section id="chat">
+    <header><strong>Genie</strong> <span id="who"></span>
+      <button id="edit-profile" class="link">Profile</button>
+      <button id="copy-token" class="link">Copy MCP token</button>
+      <button id="new-chat" class="link">New chat</button>
+      <button id="sign-out" class="link">Sign out</button></header>
+    <div id="log" aria-live="polite"></div>
+    <form id="composer">
+      <input id="text" autocomplete="off" maxlength="1000" placeholder="Something spicy under 300, no peanuts" aria-label="Message">
+      <button type="button" id="mic" hidden aria-pressed="false">Speak</button>
+      <button id="send">Send</button>
+    </form>
+  </section>
+  <aside>
+    <h2>Cart</h2><div id="cart"></div>
+    <h2>Order</h2><div id="order">No order yet.</div>
+    <h2>Order with friends</h2>
+    <form id="group-form">
+      <label>What for <input name="title" maxlength="60" placeholder="Friday team lunch"></label>
+      <label>Who is coming, separated by commas <input name="people" placeholder="Asha, Ravi, Meera"></label>
+      <label>Budget per person (₹) <input name="budget" type="number" min="1" max="10000" value="350"></label>
+      <label>Deliver within (minutes) <input name="minutes" type="number" min="5" max="240" value="60"></label>
+      <label class="check"><input name="eats" type="checkbox" checked> I am eating too</label>
+      <button>Get a link to share</button>
+    </form>
+    <div id="group" aria-live="polite"></div>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
