@@ -163,6 +163,11 @@ function askYes(label) {
   return row;
 }
 
+function stampLast(order) {
+  const stamp = [...document.querySelectorAll("#log .ticket .stamp")].pop();
+  if (stamp) { stamp.textContent = `Ordered: ${order.order_id}`; stamp.classList.add("done"); }
+}
+
 async function send(text) {
   document.querySelectorAll(".ideas, .answer").forEach((n) => n.remove());
   say("user", text);
@@ -178,7 +183,7 @@ async function send(text) {
       else if (e.type === "tool_start") { title.textContent = e.name.replaceAll("_", " ") + "…"; streamed = ""; }
       else if (e.type === "tool_end") { list.append(traceLine(e)); steps++; }
       else if (e.type === "cart") showCart(e.cart);
-      else if (e.type === "order") track(e.order);
+      else if (e.type === "order") { track(e.order); stampLast(e.order); }
       else if (e.type === "group") showGroup(e.group);
       else if (e.type === "preview") preview = e.preview;
       else if (e.type === "done") {
