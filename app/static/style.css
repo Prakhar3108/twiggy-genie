@@ -99,3 +99,5 @@ footer { padding-top: 1.5rem; font-size: .88rem; color: var(--soft); }
 /* Things to say first */
 .ideas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
 .ideas button { border-radius: 2rem; font-weight: 500; font-size: .92rem; padding: .45rem .95rem; }
+.small { font-size: .9rem; color: var(--soft); }
+.warning { font-size: .9rem; padding: .45rem .7rem; background: color-mix(in srgb, var(--mango) 22%, transparent); border-radius: .4rem; }

@@ -140,6 +140,19 @@ function traceLine(e) {
   return el("li", `${e.by === "app" ? "App" : "Genie"} → ${e.name}(${args}): ${e.summary}`, e.ok ? "" : "refused");
 }
 
+// The order as a paper ticket. Everything on it comes from the server; the model wrote none of it.
+function ticket(p) {
+  const box = el("article", "", "ticket"), lines = el("ul", "", "lines"), total = el("p", "", "total"), checks = el("ul", "", "checks");
+  const line = (what, price) => { const li = el("li"); li.append(el("span", what), el("b", `₹${price}`)); lines.append(li); };
+  if (p.people?.length) for (const x of p.people) line(`${x.name}: ${x.dish}${x.confirmed ? " (confirmed)" : ""}`, x.price);
+  else for (const i of p.items) line(`${i.quantity} × ${i.name}`, i.line_total);
+  total.append(el("span", "Total"), el("b", `₹${p.total}`));
+  for (const c of p.checks || []) checks.append(el("li", c));
+  box.append(el("p", "Not ordered yet", "stamp"), el("h3", p.restaurant), ...(p.why ? [el("p", p.why, "small")] : []), lines, total,
+    el("p", `About ${p.eta_minutes} min, to ${p.address}`, "small"), checks, ...p.warnings.map((w) => el("p", w, "warning")));
+  return box;
+}
+
 async function send(text) {
   document.querySelector(".ideas")?.remove();
   say("user", text);
@@ -147,7 +160,7 @@ async function send(text) {
   const trace = el("details", "", "trace"), list = el("ul"), title = el("summary", "Working…");
   trace.append(title, list); $("log").append(trace);
   const bubble = say("genie", "…");
-  let streamed = "", steps = 0;
+  let streamed = "", steps = 0, preview;
   try {
     for await (const e of events(await api("/chat", { method: "POST", body: { text, thread_id: thread } }))) {
       if (e.type === "thread") sessionStorage.setItem("thread", (thread = e.thread_id));
@@ -157,13 +170,15 @@ async function send(text) {
       else if (e.type === "cart") showCart(e.cart);
       else if (e.type === "order") track(e.order);
       else if (e.type === "group") showGroup(e.group);
+      else if (e.type === "preview") preview = e.preview;
       else if (e.type === "done") {
-        bubble.textContent = e.message;
+        bubble.textContent = preview ? e.reply || "Here is your order." : e.message;
+        if (preview) $("log").append(ticket(preview));
         title.textContent = `${steps} step${steps === 1 ? "" : "s"}, ${e.metrics.seconds}s`;
         if (!steps) trace.remove();
         if (spoken) speak(e.message);
       }
-      bubble.scrollIntoView({ block: "end" });
+      $("log").lastElementChild.scrollIntoView({ block: "end" });
     }
   } catch (error) { bubble.textContent = error.message; trace.remove(); }
   spoken = false; $("send").disabled = false; $("text").focus();
