@@ -210,11 +210,12 @@ $("composer").onsubmit = (event) => {
 
 // --- Cart and live order ---
 function showCart(cart) {
-  if (!cart.items.length) return $("cart").replaceChildren(el("p", "Empty."));
-  const list = el("ul");
-  for (const i of cart.items) list.append(el("li", `${i.quantity} × ${i.name}: ₹${i.line_total}`));
-  $("cart").replaceChildren(el("p", cart.restaurant.name), list, el("p", `Total ₹${cart.total}`),
-    ...(cart.over_budget ? [el("p", `Over your usual ₹${cart.budget}.`)] : []), ...cart.problems.map((p) => el("p", p, "refused")));
+  if (!cart.items.length) return $("cart").replaceChildren(el("p", "Empty. Ask Genie for something.", "small"));
+  const list = el("ul", "", "lines"), total = el("p", "", "total");
+  for (const i of cart.items) { const li = el("li"); li.append(el("span", `${i.quantity} × ${i.name}`), el("b", `₹${i.line_total}`)); list.append(li); }
+  total.append(el("span", "Total"), el("b", `₹${cart.total}`));
+  $("cart").replaceChildren(el("p", `${cart.restaurant.name}, about ${cart.eta_minutes} min`, "small"), list, total,
+    ...(cart.over_budget ? [el("p", `Over your usual ₹${cart.budget}.`, "warning")] : []), ...cart.problems.map((p) => el("p", p, "refused")));
 }
 
 function showOrder(o) {
