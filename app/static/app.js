@@ -153,8 +153,18 @@ function ticket(p) {
   return box;
 }
 
+// Only the newest question can be answered: every message removes the buttons of the one before.
+function askYes(label) {
+  const row = el("div", "", "answer"), yes = el("button", label, "primary"), no = el("button", "Not yet");
+  yes.type = no.type = "button";
+  yes.onclick = () => { if (!$("send").disabled) send("yes"); };
+  no.onclick = () => { row.remove(); $("text").placeholder = "Tell me what to change"; $("text").focus(); };
+  row.append(yes, no);
+  return row;
+}
+
 async function send(text) {
-  document.querySelector(".ideas")?.remove();
+  document.querySelectorAll(".ideas, .answer").forEach((n) => n.remove());
   say("user", text);
   $("send").disabled = true;
   const trace = el("details", "", "trace"), list = el("ul"), title = el("summary", "Working…");
@@ -173,7 +183,9 @@ async function send(text) {
       else if (e.type === "preview") preview = e.preview;
       else if (e.type === "done") {
         bubble.textContent = preview ? e.reply || "Here is your order." : e.message;
-        if (preview) $("log").append(ticket(preview));
+        const card = preview && ticket(preview);
+        if (card) $("log").append(card);
+        if (e.awaiting_yes) (card || $("log")).append(askYes(preview ? `Yes, order for ₹${preview.total}` : "Yes, I am sure"));
         title.textContent = `${steps} step${steps === 1 ? "" : "s"}, ${e.metrics.seconds}s`;
         if (!steps) trace.remove();
         if (spoken) speak(e.message);
