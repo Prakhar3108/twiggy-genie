@@ -294,12 +294,10 @@ async function planGroup(body) {
 }
 
 function showPlan(p, note) {
-  const box = $("plan-box"), people = el("ul");
-  for (const x of p.people) people.append(el("li", `${x.name}: ${x.dish}, ₹${x.price}${x.confirmed ? " ✓" : ""}`));
-  const yes = el("button", "Yes, order this"); yes.type = "button";
+  const box = $("plan-box"), card = ticket(p), yes = el("button", `Yes, order for ₹${p.total}`, "primary"); yes.type = "button";
   yes.onclick = () => placeGroup(p, p.confirmation_id, yes);
-  box.replaceChildren(...[note && el("p", note, "refused"), el("h3", p.restaurant), p.why && el("p", p.why), people,
-    el("p", `Total ₹${p.total}, about ${p.eta_minutes} min, to ${p.address}`), ...p.warnings.map((w) => el("p", w)), yes].filter(Boolean));
+  card.append(yes);
+  box.replaceChildren(...(note ? [el("p", note, "refused")] : []), card);
   for (const other of p.other_places) {
     const button = el("button", `Or ${other.restaurant}: ₹${other.total}, ${other.eta_minutes} min`, "link"); button.type = "button";
     button.onclick = () => planGroup({ restaurant_id: other.restaurant_id });
