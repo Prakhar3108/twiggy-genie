@@ -42,6 +42,7 @@ function show(which) {
   $("account").hidden = false; $("shop").hidden = $("welcome").hidden = true;
   $("profile-fields").hidden = !profile;
   for (const name of ["email", "password"]) { form[name].disabled = !account; form[name].parentElement.hidden = !account; }
+  $("account-title").textContent = { signup: "Create your account", login: "Sign in", profile: "Your profile" }[which];
   $("account-submit").textContent = { signup: "Create account", login: "Sign in", profile: "Save profile" }[which];
   $("account-switch").textContent = { signup: "I already have an account", login: "Create an account", profile: "Back to chat" }[which];
   $("account-error").textContent = "";
