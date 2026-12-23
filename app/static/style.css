@@ -1,35 +1,57 @@
-:root { color-scheme: light dark; font: 16px/1.45 system-ui, sans-serif; }
+/* One look for every page: paper tickets on a cool counter. Beetroot asks for attention, mango marks what waits for you. */
+:root {
+  color-scheme: light dark; font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --counter: #eceef5; --paper: #ffffff; --ink: #1d1e3a; --soft: #5a5c78; --line: #d5d8e6; --beet: #a81e4c; --beet-text: #a81e4c;
+  --mango: #ffc145; --leaf: #12693a; --bad: #b3261e; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --counter: #14152a; --paper: #20213c; --ink: #f0f0fa; --soft: #aeb0cc; --line: #3a3c5e; --beet: #c22a5c; --beet-text: #ff8fb1; --leaf: #6fdc9f; --bad: #ff9a92; }
+}
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
-#account { max-width: 26rem; margin: 2rem auto; padding: 0 1rem; }
-label { display: block; margin: .6rem 0; }
-input, select, button { font: inherit; padding: .5rem; box-sizing: border-box; }
-label input, label select { display: block; width: 100%; }
-.check, #allergens label { display: inline-block; margin: .2rem .8rem .2rem 0; }
-.check input, #allergens input { display: inline; width: auto; }
+body { margin: 0; background: var(--counter); color: var(--ink); }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+p { margin: .4rem 0; }
+a { color: var(--beet-text); }
+
+/* Forms and buttons */
+label { display: block; margin: .8rem 0; font-size: .92rem; font-weight: 600; }
+input, select, button { font: inherit; color: inherit; }
+label input, label select { display: block; width: 100%; margin-top: .25rem; font-weight: 400; }
+input, select { padding: .6rem .7rem; background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; }
+input[type=checkbox] { accent-color: var(--beet); }
+.check, #allergens label { display: inline-flex; gap: .4rem; align-items: center; margin: .25rem .9rem .25rem 0; font-weight: 400; }
+.check input, #allergens input { display: inline; width: auto; margin: 0; }
 fieldset { border: 0; padding: 0; margin: 0; }
-.link-text { overflow-wrap: anywhere; font-weight: 600; }
-aside h3 { font-size: 1rem; margin: .6rem 0 0; }
-aside button { display: block; margin: .4rem 0; }
-#guest { max-width: 30rem; margin: 2rem auto; padding: 0 1rem; }
-.link { background: none; border: 0; text-decoration: underline; cursor: pointer; padding: .25rem; color: inherit; }
-[role=alert] { color: #c62828; }
-#shop { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; height: 100dvh; }
+button { padding: .55rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; font-weight: 600; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+.primary { background: var(--beet); border-color: var(--beet); color: #fff; }
+.primary:hover { filter: brightness(1.12); border-color: var(--beet); }
+.link { background: none; border: 0; padding: .25rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 500; }
+:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+[role=alert], .refused { color: var(--bad); }
+.brand { display: inline-flex; gap: .5rem; align-items: center; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: inherit; text-decoration: none; }
+.brand img { width: 1.7rem; height: 1.7rem; }
+#account, #guest { max-width: 32rem; margin: 2rem auto; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; }
+
+/* The shop: chat on the left, cart and orders on the right */
+#shop { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; height: 100dvh; }
 #chat { display: flex; flex-direction: column; min-height: 0; }
-header { padding: .6rem 1rem; border-bottom: 1px solid #8886; }
+header { padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
 #log { flex: 1; overflow-y: auto; padding: 1rem; }
-.msg { white-space: pre-wrap; overflow-wrap: anywhere; margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; max-width: 38rem; width: fit-content; }
-.user { margin-left: auto; background: #1b5e20; color: #fff; }
-.genie { background: #8882; }
-.trace { font-size: .85rem; margin: .3rem 0; max-width: 38rem; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; margin: .6rem 0; padding: .65rem .95rem; border-radius: 1rem; max-width: 38rem; width: fit-content; }
+.user { margin-left: auto; background: var(--beet); color: #fff; border-bottom-right-radius: .25rem; }
+.genie { background: var(--paper); border-bottom-left-radius: .25rem; }
+.trace { font-size: .85rem; margin: .3rem 0; max-width: 38rem; color: var(--soft); }
 .trace li { overflow-wrap: anywhere; }
-.refused { color: #c62828; }
-#composer { display: flex; gap: .5rem; padding: .8rem 1rem; border-top: 1px solid #8886; }
+#composer { display: flex; gap: .5rem; padding: .8rem 1rem; }
 #text { flex: 1; min-width: 0; }
-aside { border-left: 1px solid #8886; padding: 1rem; overflow-y: auto; }
-aside h2 { font-size: 1rem; }
-@media (prefers-color-scheme: dark) { [role=alert], .refused { color: #ff8a80; } }
-@media (max-width: 700px) {
+aside { border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; background: var(--paper); }
+aside h2, aside h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+aside button { display: block; margin: .5rem 0; }
+.link-text { overflow-wrap: anywhere; font-weight: 600; }
+@media (max-width: 760px) {
   #shop { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  aside { border-left: 0; border-top: 1px solid #8886; max-height: 28dvh; }
+  aside { border-left: 0; border-top: 1px solid var(--line); max-height: 28dvh; }
 }
