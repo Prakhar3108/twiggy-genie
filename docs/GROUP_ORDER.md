@@ -63,6 +63,10 @@ search. The median is about 20 ms. An LLM is the wrong tool for this step: it wo
 - The link lets anyone answer, but changing an answer takes a key that stays in that person's browser. The server stores only its hash.
 - Answers are erased when the order is placed or the link expires after six hours.
 
+## What the host sees
+
+<img src="img/friends.png" width="80%" alt="The host sees three friends who have answered, one restaurant that works for all three, and who gets which dish. No diet or allergy is shown.">
+
 ## Approval works as for a single cart
 
 The confirmation id covers who gets what. If anyone joins, leaves or swaps after the host has seen the plan, the old yes no longer fits: nothing is ordered, and the host is told what changed. One group can
