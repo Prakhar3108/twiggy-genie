@@ -82,7 +82,8 @@ Each call creates a fresh user. A signed-up user can press **Copy MCP token** in
 
 ### Test logins
 
-There is no shared account. In the web page, create one with any email and a password of eight or more characters; no email is sent. For the API or an MCP client, use the token call above.
+On the first screen, tap **Nisha** (vegetarian, no peanuts), **Harsh** (Jain) or **Farah** (eats meat, no shellfish). Each tap makes a fresh account, so two visitors never share a cart and there is no shared password.
+Or create your own account with any email and a password of eight or more characters; no email is sent. For the API or an MCP client, use the token call above.
 
 ## Connect an MCP client
 
