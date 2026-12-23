@@ -15,10 +15,10 @@ async function call(path = "", method = "GET", body) {
 
 function show(view) {
   $("title").textContent = view.title;
-  $("intro").textContent = view.me ? `${view.answered.length} answered: ${view.answered.join(", ")}`
+  const open = ["collecting", "planned"].includes(view.status);
+  $("intro").textContent = !open && !view.me ? "" : view.me ? `${view.answered.length} answered: ${view.answered.join(", ")}`
     : `${view.host} is ordering food for everyone. Say what you can eat, and we will find one place that works for the whole group.`;
   $("names").replaceChildren(...view.names.map((n) => new Option(n)));
-  const open = ["collecting", "planned"].includes(view.status);
   form.hidden = !open || Boolean(view.me && !editing);
   $("mine").hidden = !view.me && open;
   if (!open && !view.me) return $("mine").replaceChildren(el("p", view.status === "ordered" ? "This group has already ordered." : "This link has expired."));
