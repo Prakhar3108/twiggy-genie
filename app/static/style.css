@@ -143,3 +143,4 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; 
 #mine > button { margin: .5rem .5rem 0 0; }
 #mine select { width: 100%; margin-top: .8rem; }
 @media (max-width: 560px) { #account, #guest { margin: 0; min-height: 100dvh; border: 0; border-radius: 0; } }
+aside .ticket, #guest .ticket { --paper: var(--counter); }  /* so the torn edge shows on white panels too */
