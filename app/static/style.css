@@ -80,7 +80,7 @@ footer { padding-top: 1.5rem; font-size: .88rem; color: var(--soft); }
 
 /* An order is a paper ticket with a torn edge. The stamp says whether it is real yet. */
 .ticket { position: relative; max-width: 25rem; margin: .8rem 0 1.4rem; padding: 1.1rem 1.2rem 1.3rem; background: var(--paper); border: 1px solid var(--line); border-bottom: 0; border-radius: .5rem .5rem 0 0; }
-.ticket::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -8px; height: 8px;
+.ticket::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -7px; height: 8px;
   background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, #0000 0) 0 0 / 16px 8px repeat-x; }
 .ticket h3 { font-size: 1.1rem; margin: .5rem 0; }
 .stamp { display: inline-block; margin: 0; padding: .1rem .55rem; background: var(--mango); color: #1d1e3a; border-radius: .25rem; font-size: .82rem; font-weight: 700; }
