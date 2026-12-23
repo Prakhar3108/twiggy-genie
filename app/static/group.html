@@ -9,11 +9,12 @@
 </head>
 <body>
 <main id="guest">
+  <p class="brand"><img src="/static/logo.svg" alt="">Twiggy Genie</p>
   <h1 id="title">Group order</h1>
   <p id="intro"></p>
   <section id="mine" hidden aria-live="polite"></section>
   <form id="answer" hidden>
-    <p><strong>Private.</strong> The host sees your name and the dish you get, never what you enter here. We erase your answers when the order is placed.</p>
+    <p class="warning"><strong>Private.</strong> The host sees your name and the dish you get, never what you enter here. We erase your answers when the order is placed.</p>
     <label id="name-row">Your name <input name="name" maxlength="30" required list="names"></label><datalist id="names"></datalist>
     <label>I eat <select name="diet" required>
       <option value="">Choose…</option><option value="veg">Vegetarian</option><option value="jain">Jain</option>
