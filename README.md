@@ -2,6 +2,9 @@
 
 By **Prakhar Garg** ([@Prakhar3108](https://github.com/Prakhar3108)), for India AI Open Round 2, AI Engineer (Build).
 
+**Live: https://twiggy-genie-wuk2.onrender.com** (tap a sample person, no sign-up needed). MCP server: `https://twiggy-genie-wuk2.onrender.com/mcp`.
+It runs on a free plan, so the first visit after a quiet spell can take about a minute.
+
 Order food from any AI assistant, safely. Three pieces in one small Python service:
 
 - **Twiggy Commerce API**: restaurants, menus, carts, orders and an order simulator, seeded from the given dataset.
