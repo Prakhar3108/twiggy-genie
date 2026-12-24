@@ -1,11 +1,13 @@
 databases:
   - name: twiggy-db
     plan: free
+    region: singapore
 services:
   - type: web
     name: twiggy-genie
     runtime: docker
     plan: free
+    region: singapore
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
