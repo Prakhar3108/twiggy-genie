@@ -165,6 +165,20 @@ def test_yeah_sure_switches_the_cart_but_never_orders(genie):
     assert done["trace"][0]["ok"] and done["awaiting_yes"] and g.orders == []
 
 
+def test_two_restaurants_become_two_orders(genie):
+    """From a real chat: the user wanted dishes from two places, and Genie said two orders were impossible."""
+    g = genie()
+    second = g.person.ok("search_restaurants", query="noodles")["restaurants"][0]["matching_dishes"][0]["dish_id"]
+    g.say("dosa please", ADD, "Added.")
+    g.say("and noodles from another place?", "Shall I replace the dosa?")
+    done = g.say("no, make two orders", [("preview_order", {})], "The dosa comes first, then the noodles as a second order.")
+    assert done["awaiting_yes"] and "second order" in done["message"]
+    g.say("yes")
+    g.say("now the noodles", [("add_to_cart", {"dish_id": second})], "Added.")
+    g.say("yes")
+    assert len(g.orders) == 2 and len({o["restaurant"] for o in g.orders}) == 2
+
+
 def test_cancel_needs_the_users_words(genie):
     g = genie()
     g.say("dosa please", ADD, "Added.")
