@@ -340,6 +340,11 @@ $("group-form").onsubmit = async (event) => {
 // --- Voice, where the browser supports it ---
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const QUIET_MS = 20_000;
+const MIC_PROBLEMS = {
+  "not-allowed": "The microphone is blocked. Allow it in the browser's address bar, then press Speak.",
+  "audio-capture": "No microphone found. You can type instead.",
+  network: "Speech needs an internet connection. You can type instead.",
+};
 let ears = null, byVoice = false, lastWords = 0;
 if (Recognition) {
   $("mic").hidden = false;
@@ -357,6 +362,9 @@ function listen() {
     $("text").value = `${before} ${words}`.trim().slice(0, 1000);
     $("text").scrollLeft = $("text").scrollWidth;
     byVoice = true; lastWords = Date.now();
+  };
+  session.onerror = (e) => {
+    if (ears === session && e.error !== "no-speech") stopListening(MIC_PROBLEMS[e.error] || "The microphone stopped. Press Speak to try again.");
   };
   session.onend = () => {  // browsers stop by themselves after a silence
     if (ears !== session) return;
