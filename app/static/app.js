@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, text = "", cls = "") => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
 let token = sessionStorage.getItem("token");
 let thread = sessionStorage.getItem("thread");
-let mode = "signup", options, me, spoken = false, tracking;
+let mode = "signup", options, me, tracking;
 
 async function api(path, { method = "GET", body } = {}) {
   const reply = await fetch("/api" + path, {
@@ -99,6 +99,7 @@ $("account-form").onsubmit = async (event) => {
 };
 
 function signOut() {
+  hush();
   sessionStorage.clear(); token = thread = null; tracking = null; clearInterval(watching);
   $("group").replaceChildren(); $("group-form").hidden = false;
   $("log").replaceChildren();
@@ -169,7 +170,8 @@ function stampLast(order) {
   if (stamp) { stamp.textContent = `Ordered: ${order.order_id}`; stamp.classList.add("done"); }
 }
 
-async function send(text) {
+async function send(text, aloud = false) {
+  hush();
   document.querySelectorAll(".ideas, .answer").forEach((n) => n.remove());
   say("user", text);
   $("send").disabled = true;
@@ -194,12 +196,12 @@ async function send(text) {
         if (e.awaiting_yes) (card || $("log")).append(askYes(preview ? `Yes, order for ₹${preview.total}` : "Yes, I am sure"));
         title.textContent = `${steps} step${steps === 1 ? "" : "s"}, ${e.metrics.seconds}s`;
         if (!steps) trace.remove();
-        if (spoken) speak(e.message);
+        if (aloud) speak(e.message);
       }
       $("log").lastElementChild.scrollIntoView({ block: "end" });
     }
   } catch (error) { bubble.textContent = error.message; trace.remove(); }
-  spoken = false; $("send").disabled = false; $("text").focus();
+  $("send").disabled = false; $("text").focus();
 }
 
 $("composer").onsubmit = (event) => {
@@ -339,15 +341,26 @@ const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (Recognition) {
   const mic = $("mic"), ears = new Recognition();
   ears.lang = "en-IN"; mic.hidden = false;
-  mic.onclick = () => { try { ears.start(); mic.setAttribute("aria-pressed", "true"); mic.textContent = "Listening…"; } catch { ears.stop(); } };
+  mic.onclick = () => { hush(); try { ears.start(); mic.setAttribute("aria-pressed", "true"); mic.textContent = "Listening…"; } catch { ears.stop(); } };
   ears.onend = () => { mic.setAttribute("aria-pressed", "false"); mic.textContent = "Speak"; };
-  ears.onresult = (e) => { if (!$("send").disabled) { spoken = true; send(e.results[0][0].transcript); } };
+  ears.onresult = (e) => { if (!$("send").disabled) send(e.results[0][0].transcript, true); };
 }
+let reading;
 function speak(text) {
   if (!window.speechSynthesis) return;
-  const voice = new SpeechSynthesisUtterance(text.replaceAll("₹", "rupees ").replaceAll("×", ""));
-  voice.lang = "en-IN"; speechSynthesis.cancel(); speechSynthesis.speak(voice);
+  const voice = new SpeechSynthesisUtterance(text.replaceAll("₹", "rupees ").replace(/[×•⚠*]/g, ""));
+  voice.lang = "en-IN"; hush();
+  voice.onstart = () => { reading = voice; voiceNote("Reading the reply aloud."); $("stop-reading").hidden = false; };
+  voice.onend = voice.onerror = () => { if (reading === voice) hush(); };
+  speechSynthesis.speak(voice);
 }
+// Genie must not talk over the user, or into the microphone.
+function hush() {
+  reading = null; voiceNote("");
+  window.speechSynthesis?.cancel();
+}
+function voiceNote(text) { $("voice-note").textContent = text; $("voice").hidden = !text; $("stop-reading").hidden = true; }
+$("stop-reading").onclick = hush;
 
 // --- Header buttons and start ---
 $("toggle-cart").onclick = () => {  // phones show one side at a time
@@ -356,7 +369,7 @@ $("toggle-cart").onclick = () => {  // phones show one side at a time
   $("toggle-cart").setAttribute("aria-expanded", open);
 };
 $("sign-out").onclick = () => { signOut(); welcome(); };
-$("new-chat").onclick = () => { sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); greet(); };
+$("new-chat").onclick = () => { hush(); sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); greet(); };
 $("edit-profile").onclick = () => {
   const f = $("account-form");
   show("profile");

@@ -45,6 +45,8 @@ header { padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
 .genie { background: var(--paper); border-bottom-left-radius: .25rem; }
 .trace { font-size: .85rem; margin: .3rem 0; max-width: 38rem; color: var(--soft); }
 .trace li { overflow-wrap: anywhere; }
+#voice { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem 0; color: var(--soft); }
+#voice[hidden] { display: none; }
 #composer { display: flex; gap: .5rem; padding: .8rem 1rem; }
 #text { flex: 1; min-width: 0; }
 aside { border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; background: var(--paper); }
@@ -60,7 +62,7 @@ aside button { display: block; margin: .5rem 0; }
   aside { display: none; border: 0; }
   #shop.side-open { grid-template-rows: auto minmax(0, 1fr); }
   .side-open aside { display: block; }
-  .side-open #log, .side-open #composer { display: none; }
+  .side-open #log, .side-open #composer, .side-open #voice { display: none; }
 }
 
 /* First screen */
