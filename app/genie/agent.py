@@ -182,7 +182,7 @@ def _apply_limits(turn: Turn, name: str, arguments: dict) -> dict:
 
 def _not_allowed(turn: Turn, name: str, arguments: dict) -> str | None:
     """Steps that need the user's own words, checked against this message."""
-    said_so = turn.heard.wants_replace or turn.heard.is_yes
+    said_so = turn.heard.wants_replace or turn.heard.is_yes or (turn.memory["asked"] and turn.heard.agrees)
     if name == "place_order":
         return "Only the app can place orders, after the user approves the preview."
     if name == "cancel_order" and not turn.heard.wants_cancel:

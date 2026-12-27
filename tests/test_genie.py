@@ -154,6 +154,17 @@ def test_cart_is_not_dropped_without_asking(genie):
     assert g.person.ok("view_cart")["items"]
 
 
+def test_yeah_sure_switches_the_cart_but_never_orders(genie):
+    """From a real chat: "Yeah, sure. Can you do it?" was not taken as a yes, so Genie asked again and again."""
+    g, other = genie(), [("add_to_cart", {"dish_id": next(d["id"] for d in DISHES.values() if d["restaurant_id"] == "R001" and d["id"] != "D0001"), "replace_cart": True})]
+    g.say("dosa please", ADD, "Added.")
+    g.say("yeah, sure. can you do it?", other, "Switched.")  # Genie had not asked about the cart
+    assert g.events[-1]["trace"][0]["code"] == "NOT_ALLOWED" and g.orders == []
+    g.say("something else?", "Shall I replace your cart?")
+    done = g.say("yeah, sure. can you do it?", other, "Switched.")
+    assert done["trace"][0]["ok"] and done["awaiting_yes"] and g.orders == []
+
+
 def test_cancel_needs_the_users_words(genie):
     g = genie()
     g.say("dosa please", ADD, "Added.")

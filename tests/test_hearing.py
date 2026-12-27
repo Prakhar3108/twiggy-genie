@@ -74,3 +74,9 @@ def test_severe_allergy_is_heard(text, severe):
 ])
 def test_reply_language_follows_the_message_not_the_city(message, before, expected):
     assert language_of(message, before) == expected
+
+
+@pytest.mark.parametrize("text,agrees", [("Yeah, sure. Can you do it?", True), ("haan, dono kar do", True), ("ok switch", True), ("yes but keep the paneer", False),
+                                         ("no", False), ("okra curry please", False), ("what about dessert", False)])
+def test_agreeing_is_wider_than_a_yes(text, agrees):
+    assert listen(text).agrees == agrees

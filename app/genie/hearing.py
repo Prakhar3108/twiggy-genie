@@ -41,6 +41,7 @@ order it|do it|go for it|i confirm|that ?s right|book it|sounds good|looks good|
 order kar do|mangwa do|manga do|हाँ|हां|जी|👍"""
 _YES = re.compile("(?:" + _YES.replace("\n", "") + ")")
 _POLITE = set("please pls plz thanks thank you bhai yaar bro ji the it that this order now just for me go and".split())
+_AGREES = re.compile(rf"\W*{_YES.pattern}(?!\w)")
 _CANCEL = re.compile(r"\b(cancel|cancell?ed|stop (?:the |my )?order|don'?t want (?:it|the order)|order nahi chahiye)\b", re.I)
 # "Make it two" with nothing before it: there is no "it". Longer edits name what they are about.
 _EDIT = re.compile(r"^\W*(?:(?:please|pls|ok|okay|and|now|can you)\s+)*(?:make (?:it|that|them) (?:a )?(?:\d+|one|two|three|four|"
@@ -65,6 +66,7 @@ class Heard:
     lift_budget: bool = False
     max_eta: int | None = None
     is_yes: bool = False
+    agrees: bool = False  # starts with a yes: "yeah sure, can you do it?" Enough to switch a cart, never to order
     is_no: bool = False
     wants_cancel: bool = False
     wants_replace: bool = False  # agreed to drop what is in the cart
@@ -167,6 +169,7 @@ def listen(message: str) -> Heard:
         lift_budget=bool(_NO_LIMIT.search(text)),
         max_eta=int(minutes.group(1)) if minutes else 30 if _HALF_HOUR.search(text) else 60 if _HOUR.search(text) else None,
         is_yes=_is_yes(message),
+        agrees=bool(_AGREES.match(text)) and not re.search(r"\b(?:but|no|not|don'?t|nahi|nahin|mat|keep|wait|lekin)\b", text),
         is_no=bool(re.match(r"\W*(no|nope|nah|nahi|nahin|cancel|don'?t|stop|wait|mat)\b", text)),
         wants_cancel=bool(_CANCEL.search(text)),
         wants_replace=bool(_REPLACE.search(text)),
