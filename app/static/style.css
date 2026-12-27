@@ -47,6 +47,11 @@ header { padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
 .trace li { overflow-wrap: anywhere; }
 #voice { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem 0; color: var(--soft); }
 #voice[hidden] { display: none; }
+#voice.live { color: var(--ink); font-weight: 600; }
+#voice.live::before { content: ""; flex: none; width: .75rem; height: .75rem; border-radius: 50%; background: var(--beet); animation: pulse 1.2s ease-in-out infinite; }
+#mic[aria-pressed=true] { border-color: var(--beet); color: var(--beet-text); }
+@keyframes pulse { 50% { opacity: .3; transform: scale(.75); } }
+@media (prefers-reduced-motion: reduce) { #voice.live::before { animation: none; } }
 #composer { display: flex; gap: .5rem; padding: .8rem 1rem; }
 #text { flex: 1; min-width: 0; }
 aside { border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; background: var(--paper); }

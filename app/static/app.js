@@ -99,7 +99,7 @@ $("account-form").onsubmit = async (event) => {
 };
 
 function signOut() {
-  hush();
+  stopListening(); hush();
   sessionStorage.clear(); token = thread = null; tracking = null; clearInterval(watching);
   $("group").replaceChildren(); $("group-form").hidden = false;
   $("log").replaceChildren();
@@ -171,7 +171,7 @@ function stampLast(order) {
 }
 
 async function send(text, aloud = false) {
-  hush();
+  stopListening(); hush();
   document.querySelectorAll(".ideas, .answer").forEach((n) => n.remove());
   say("user", text);
   $("send").disabled = true;
@@ -196,7 +196,7 @@ async function send(text, aloud = false) {
         if (e.awaiting_yes) (card || $("log")).append(askYes(preview ? `Yes, order for ₹${preview.total}` : "Yes, I am sure"));
         title.textContent = `${steps} step${steps === 1 ? "" : "s"}, ${e.metrics.seconds}s`;
         if (!steps) trace.remove();
-        if (aloud) speak(e.message);
+        if (aloud && !ears) speak(e.message);
       }
       $("log").lastElementChild.scrollIntoView({ block: "end" });
     }
@@ -208,7 +208,8 @@ $("composer").onsubmit = (event) => {
   event.preventDefault();
   const text = $("text").value.trim();
   if (!text || $("send").disabled) return;
-  $("text").value = ""; send(text);
+  const aloud = byVoice; byVoice = false;
+  $("text").value = ""; send(text, aloud);
 };
 
 // --- Cart and live order ---
@@ -338,12 +339,39 @@ $("group-form").onsubmit = async (event) => {
 
 // --- Voice, where the browser supports it ---
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const QUIET_MS = 20_000;
+let ears = null, byVoice = false, lastWords = 0;
 if (Recognition) {
-  const mic = $("mic"), ears = new Recognition();
-  ears.lang = "en-IN"; mic.hidden = false;
-  mic.onclick = () => { hush(); try { ears.start(); mic.setAttribute("aria-pressed", "true"); mic.textContent = "Listening…"; } catch { ears.stop(); } };
-  ears.onend = () => { mic.setAttribute("aria-pressed", "false"); mic.textContent = "Speak"; };
-  ears.onresult = (e) => { if (!$("send").disabled) send(e.results[0][0].transcript, true); };
+  $("mic").hidden = false;
+  $("mic").onclick = () => { if (ears) return stopListening(); hush(); lastWords = Date.now(); listen(); };
+  $("text").addEventListener("input", () => { if (ears) stopListening(); if (!$("text").value) byVoice = false; });  // typing takes over
+}
+// Words appear in the box while the user talks. Only Send sends them, so a pause to think is safe.
+function listen() {
+  const before = $("text").value.trim(), session = new Recognition();
+  session.lang = "en-IN"; session.interimResults = true;
+  session.continuous = !/Android/.test(navigator.userAgent);  // Android repeats words in continuous mode
+  session.onresult = (e) => {
+    if (ears !== session) return;  // already sent or stopped
+    const words = [...e.results].map((r) => r[0].transcript.trim()).join(" ");
+    $("text").value = `${before} ${words}`.trim().slice(0, 1000);
+    $("text").scrollLeft = $("text").scrollWidth;
+    byVoice = true; lastWords = Date.now();
+  };
+  session.onend = () => {  // browsers stop by themselves after a silence
+    if (ears !== session) return;
+    if (Date.now() - lastWords < QUIET_MS) listen();
+    else stopListening("Microphone off, because it was quiet. Press Speak to go on.");
+  };
+  ears = session;
+  $("mic").textContent = "Stop"; $("mic").setAttribute("aria-pressed", "true"); $("voice").classList.add("live");
+  voiceNote("Listening. Pauses are fine. Press Send when you are done.");
+  session.start();
+}
+function stopListening(note = "") {
+  const session = ears; ears = null; session?.abort();
+  $("mic").textContent = "Speak"; $("mic").setAttribute("aria-pressed", "false"); $("voice").classList.remove("live");
+  voiceNote(note);
 }
 let reading;
 function speak(text) {
@@ -369,7 +397,7 @@ $("toggle-cart").onclick = () => {  // phones show one side at a time
   $("toggle-cart").setAttribute("aria-expanded", open);
 };
 $("sign-out").onclick = () => { signOut(); welcome(); };
-$("new-chat").onclick = () => { hush(); sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); greet(); };
+$("new-chat").onclick = () => { stopListening(); hush(); sessionStorage.removeItem("thread"); thread = null; $("log").replaceChildren(); greet(); };
 $("edit-profile").onclick = () => {
   const f = $("account-form");
   show("profile");
