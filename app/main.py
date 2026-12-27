@@ -21,8 +21,18 @@ from .seed import init_db
 
 STATIC = Path(__file__).parent / "static"
 log = logging.getLogger("twiggy")
-PAGE_HEADERS = {"Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'"}
+FRESH = {"Cache-Control": "no-cache"}  # browsers may keep a copy, but must ask first if it is still current
+PAGE_HEADERS = {"Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'", **FRESH}
 STATUS_CODES = {"NOT_FOUND": 404, "NOT_IN_CART": 404, "BAD_INPUT": 422}
+
+
+class FreshFiles(StaticFiles):
+    """Without this, a browser mixed a new page with an old style sheet after an update."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers.update(FRESH)
+        return response
 
 
 async def simulator() -> None:
@@ -79,7 +89,8 @@ def create_app() -> FastAPI:
     def group_page(code: str) -> FileResponse:
         return FileResponse(STATIC / "group.html", headers={**PAGE_HEADERS, "Referrer-Policy": "no-referrer"})
 
-    app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    app.mount("/static", FreshFiles(directory=STATIC), name="static")
+
     async def mcp_or_not_found(scope, receive, send) -> None:
         """People who mistype an address get a page. Programs, MCP clients among them, keep the plain 404."""
         if scope["type"] == "http" and scope["method"] == "GET" and not scope["path"].startswith("/mcp") \
