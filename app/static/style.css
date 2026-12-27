@@ -158,3 +158,8 @@ nav { flex-wrap: wrap; }
 #allergens > p { margin: .8rem 0 .2rem; font-size: .92rem; font-weight: 600; }
 ::placeholder { color: var(--soft); opacity: 1; }
 #text::placeholder { white-space: nowrap; }
+.theme { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border-radius: 50%; vertical-align: middle; }
+nav .theme { padding: 0; }
+.theme svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#guest .theme { float: right; }
+@media (max-width: 760px) { header .theme { order: -1; } }
