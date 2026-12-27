@@ -392,8 +392,9 @@ def test_only_restaurants_in_range_are_considered(person):
         assert {r.city for r, _ in nearby_restaurants(db, user)} == {"Mumbai"}
 
 
-def test_guessing_one_password_is_limited_from_any_address(base_url):
+def test_guessing_one_password_is_limited_from_any_address(base_url, monkeypatch):
     from app.api import login_limit
+    monkeypatch.setattr(login_limit, "seconds", 10**10)  # the count restarts every minute; do not let that happen mid-test
     login_limit.hits.clear()
     codes = []
     for n in range(12):
