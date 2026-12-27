@@ -48,7 +48,7 @@ python demo.py        # add --pause to go scene by scene, or --url to run it aga
 |---|---|---|
 | M1 | Sign-up, login, profile with address, diet, allergens and budget; carts and orders belong to one user | Done |
 | M2 | Search filters, menus, carts, ETA, order lifecycle, closed restaurants | Done |
-| M3 | MCP server at `/mcp` with the eight tools and typed schemas | Done. Tested with the official Python MCP client |
+| M3 | MCP server at `/mcp` with the eight tools and typed schemas | Done. Tested on the live server with MCP Inspector and the official Python MCP client |
 | M4 | Genie: several turns, one clarifying question, preview, waits for "yes" | Done |
 | M5 | Allergen, diet, ₹2,000 and injected-text rules in code | Done |
 | M6 | Evals on all 40 sample intents and 6 longer chats | Done, [results below](#evals) |
@@ -90,7 +90,7 @@ Or create your own account with any email and a password of eight or more charac
 
 ## Connect an MCP client
 
-**MCP Inspector**
+**MCP Inspector** (version 2 needs Node 22 or newer)
 
 ```bash
 npx @modelcontextprotocol/inspector --cli http://127.0.0.1:8000/mcp --transport http \
