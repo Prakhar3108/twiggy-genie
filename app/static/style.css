@@ -16,9 +16,9 @@ a { color: var(--beet-text); }
 
 /* Forms and buttons */
 label { display: block; margin: .8rem 0; font-size: .92rem; font-weight: 600; }
-input, select, button { font: inherit; color: inherit; }
+input, select, textarea, button { font: inherit; color: inherit; }
 label input, label select { display: block; width: 100%; margin-top: .25rem; font-weight: 400; }
-input, select { padding: .6rem .7rem; background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; }
+input, select, textarea { padding: .6rem .7rem; background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; }
 input[type=checkbox] { accent-color: var(--beet); }
 .check, #allergens label { display: inline-flex; gap: .4rem; align-items: center; margin: .25rem .9rem .25rem 0; font-weight: 400; }
 .check input, #allergens input { display: inline; width: auto; margin: 0; }
@@ -52,8 +52,8 @@ header { padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
 #mic[aria-pressed=true] { border-color: var(--beet); color: var(--beet-text); }
 @keyframes pulse { 50% { opacity: .3; transform: scale(.75); } }
 @media (prefers-reduced-motion: reduce) { #voice.live::before { animation: none; } }
-#composer { display: flex; gap: .5rem; padding: .8rem 1rem; }
-#text { flex: 1; min-width: 0; }
+#composer { display: flex; align-items: end; gap: .5rem; padding: .8rem 1rem; }
+#text { flex: 1; min-width: 0; max-height: 9.5rem; resize: none; }
 aside { border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; background: var(--paper); }
 aside h2, aside h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
 aside button { display: block; margin: .5rem 0; }

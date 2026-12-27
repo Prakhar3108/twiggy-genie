@@ -204,12 +204,24 @@ async function send(text, aloud = false) {
   $("send").disabled = false; $("text").focus();
 }
 
+// The box grows with the message. Enter sends, Shift+Enter starts a new line.
+function fill(text) { $("text").value = text; fit(); }
+function fit() {
+  const box = $("text"); box.style.height = "auto";
+  box.style.height = `${box.scrollHeight + box.offsetHeight - box.clientHeight}px`;
+  box.scrollTop = box.scrollHeight;
+}
+$("text").addEventListener("input", fit);
+$("text").onkeydown = (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  event.preventDefault(); $("composer").requestSubmit();
+};
 $("composer").onsubmit = (event) => {
   event.preventDefault();
   const text = $("text").value.trim();
   if (!text || $("send").disabled) return;
   const aloud = byVoice; byVoice = false;
-  $("text").value = ""; send(text, aloud);
+  fill(""); send(text, aloud);
 };
 
 // --- Cart and live order ---
@@ -359,8 +371,7 @@ function listen() {
   session.onresult = (e) => {
     if (ears !== session) return;  // already sent or stopped
     const words = [...e.results].map((r) => r[0].transcript.trim()).join(" ");
-    $("text").value = `${before} ${words}`.trim().slice(0, 1000);
-    $("text").scrollLeft = $("text").scrollWidth;
+    fill(`${before} ${words}`.trim().slice(0, 1000));
     byVoice = true; lastWords = Date.now();
   };
   session.onerror = (e) => {
