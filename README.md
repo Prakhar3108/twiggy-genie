@@ -159,6 +159,8 @@ has no desserts, Delhi and Pune have no biryani); those pass only if Genie says 
 | Time per reply, median / 95th percentile | 4.3 s / 7.4 s |
 | Cost per conversation | $0.0005 in this run, $0.0012 in our first run, when less was cached |
 
+**On the live site**, 27 December 2026, every case once: 46 of 46, no constraint violations, 5.6 s median and 11.1 s 95th percentile per reply, $0.0013 per conversation.
+
 The cost is counted from OpenAI's token usage and list prices, without their small extra charge for writing to the cache.
 
 **The two failures.** A dessert under ₹150 in Mumbai, where no restaurant sells desserts: Genie said so honestly, but kept offering instead of choosing something else. And once in three
