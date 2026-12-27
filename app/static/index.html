@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twiggy Genie: order food by chat</title>
 <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/style.css?v=3">
-<script src="/static/theme.js?v=3"></script>
+<link rel="stylesheet" href="/static/style.css?v=4">
+<script src="/static/theme.js?v=4"></script>
 </head>
 <body>
 <div id="welcome" hidden>
@@ -75,15 +75,53 @@
   </form>
 </section>
 
+<main id="home" hidden>
+  <nav><a class="brand" href="#home"><img src="/static/logo.svg" alt="">Twiggy Genie</a>
+    <span><button type="button" class="theme"></button>
+    <button type="button" id="sign-out" class="link">Sign out</button>
+    <a class="button" href="#chat">Chat and cart</a></span></nav>
+  <section class="hero">
+    <div>
+      <p id="hello" class="lead"></p>
+      <h1>What are you hungry for?</h1>
+      <form id="ask"><input id="ask-text" maxlength="1000" autocomplete="off" required placeholder="Something spicy under 300" aria-label="Tell Genie what you want to eat"><button class="primary">Ask Genie</button></form>
+      <div id="home-ideas" class="ideas"></div>
+    </div>
+    <article class="ticket">
+      <p class="stamp">Checked on every order</p>
+      <h3>Your food profile</h3>
+      <dl id="facts"></dl>
+      <button type="button" id="edit-profile">Edit profile</button>
+    </article>
+  </section>
+  <section>
+    <h2>Near you, and safe for you</h2>
+    <p class="small">Open now. Dishes that break your diet or contain your allergens are already left out.</p>
+    <div id="cuisines" class="ideas" role="group" aria-label="Cuisine"></div>
+    <div id="places"></div>
+    <button type="button" id="more" hidden>Show more places</button>
+  </section>
+  <section class="pair">
+    <div class="panel"><h2>Your orders</h2><div id="past"></div></div>
+    <div>
+      <div class="panel"><h2>Eating together?</h2>
+        <p>Share a link. Everyone privately says what they can eat, then code finds one kitchen for all of you.</p>
+        <button type="button" id="start-friends" class="primary">Start a group order</button></div>
+      <div class="panel"><h2>Use your own AI assistant</h2>
+        <p>Order from Claude, Cursor or any other MCP client, with the same safety checks. <a href="https://github.com/Prakhar3108/twiggy-genie#connect-an-mcp-client">How to connect</a></p>
+        <button type="button" id="copy-token">Copy MCP token</button></div>
+    </div>
+  </section>
+  <footer>Demo only: no payment and no delivery. Built by <a href="https://github.com/Prakhar3108/twiggy-genie">Prakhar Garg</a>.</footer>
+</main>
+
 <main id="shop" hidden>
   <section id="chat">
-    <header><span class="brand"><img src="/static/logo.svg" alt="">Genie</span> <span id="who"></span>
+    <header><a class="brand" href="#home"><img src="/static/logo.svg" alt="">Genie</a> <span id="who"></span>
       <button id="toggle-cart" aria-expanded="false">Cart and orders</button>
       <button type="button" class="theme"></button>
-      <button id="edit-profile" class="link">Profile</button>
-      <button id="copy-token" class="link">Copy MCP token</button>
-      <button id="new-chat" class="link">New chat</button>
-      <button id="sign-out" class="link">Sign out</button></header>
+      <a href="#home">Home</a>
+      <button id="new-chat" class="link">New chat</button></header>
     <div id="log" aria-live="polite"></div>
     <div id="voice" hidden><span id="voice-note" role="status"></span> <button type="button" id="stop-reading" class="link">Stop reading</button></div>
     <form id="composer">
@@ -109,6 +147,7 @@
     </details>
   </aside>
 </main>
-<script src="/static/app.js?v=3"></script>
+<script src="/static/home.js?v=4"></script>
+<script src="/static/app.js?v=4"></script>
 </body>
 </html>

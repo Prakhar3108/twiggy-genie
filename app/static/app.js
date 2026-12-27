@@ -36,19 +36,21 @@ async function* events(reply) {
 // --- Account ---
 function fillAreas() { $("account-form").area.replaceChildren(...options.cities[$("account-form").city.value].map((a) => new Option(a))); }
 
+const only = (id) => ["welcome", "account", "home", "shop"].forEach((name) => { $(name).hidden = name !== id; });
+
 function show(which) {
   mode = which;
   const form = $("account-form"), profile = which !== "login", account = which !== "profile";
-  $("account").hidden = false; $("shop").hidden = $("welcome").hidden = true;
+  only("account");
   $("profile-fields").hidden = !profile;
   for (const name of ["email", "password"]) { form[name].disabled = !account; form[name].parentElement.hidden = !account; }
   $("account-title").textContent = { signup: "Create your account", login: "Sign in", profile: "Your profile" }[which];
   $("account-submit").textContent = { signup: "Create account", login: "Sign in", profile: "Save profile" }[which];
-  $("account-switch").textContent = { signup: "I already have an account", login: "Create an account", profile: "Back to chat" }[which];
+  $("account-switch").textContent = { signup: "I already have an account", login: "Create an account", profile: "Back" }[which];
   $("account-error").textContent = "";
 }
 
-function welcome() { $("welcome").hidden = false; $("account").hidden = $("shop").hidden = true; }
+function welcome() { only("welcome"); }
 
 // One tap makes a fresh throwaway account, so two visitors never share a cart.
 const PERSONAS = [
@@ -61,7 +63,7 @@ async function tryAs({ label, ...person }) {
   token = (await (await api("/eval/token", { method: "POST", body: profile })).json()).token;
   await api("/me", { method: "PUT", body: { ...person, area: options.cities[person.city][0] } });
   sessionStorage.setItem("token", token);
-  await enter();
+  await enter(true);
 }
 for (const p of PERSONAS) {
   const button = el("button", "", "persona"); button.type = "button";
@@ -94,29 +96,43 @@ $("account-form").onsubmit = async (event) => {
       sessionStorage.setItem("token", token);
     }
     f.password.value = "";
-    await enter();
+    await enter(true);
   } catch (error) { $("account-error").textContent = error.message; }
 };
 
 function signOut() {
   stopListening(); hush();
-  sessionStorage.clear(); token = thread = null; tracking = null; clearInterval(watching);
+  sessionStorage.clear(); token = thread = me = null; history.replaceState(null, "", "/"); tracking = null; clearInterval(watching);
   $("group").replaceChildren(); $("group-form").hidden = false;
-  $("log").replaceChildren();
+  for (const id of ["log", "past", "places"]) $(id).replaceChildren();  // the next person must not see them
   show("login");
 }
 
-async function enter() {
+async function enter(fresh = false) {
+  if (fresh) history.replaceState(null, "", "/");  // signing in starts at home; a reload stays where it was
   me = await (await api("/me")).json();
-  $("account").hidden = $("welcome").hidden = true; $("shop").hidden = false;
   $("who").textContent = `${me.diet}${me.allergens.length ? ", no " + me.allergens.join(", ").replaceAll("_", " ") : ""} · ${me.address}`;
   if (!$("log").children.length) greet();
   showCart(await (await api("/cart")).json());
   const [latest] = await (await api("/orders")).json();
   if (latest) track(latest);
   refreshGroup().catch(() => {});
-  $("text").focus();
+  route();
 }
+
+// Home and chat are two addresses, so the Back button and a reload work as people expect.
+function route() {
+  if (!me || !token) return;
+  if (location.hash === "#chat") { only("shop"); $("log").lastElementChild?.scrollIntoView({ block: "end" }); $("text").focus(); }
+  else { stopListening(); hush(); only("home"); openHome(); scrollTo(0, 0); }
+}
+addEventListener("hashchange", route);
+$("ask").onsubmit = (event) => { event.preventDefault(); const text = $("ask-text").value.trim(); $("ask-text").value = ""; if (text) askGenie(text); };
+$("start-friends").onclick = () => {
+  location.hash = "chat"; $("friends").open = true;
+  if (!$("shop").classList.contains("side-open")) $("toggle-cart").click();
+  setTimeout(() => $("group-form").title.focus());
+};
 
 // --- Chat ---
 const EXAMPLES = ["Something spicy under ₹300", "Kuch halka khana hai, jaldi chahiye", "10 idli sambar for the office", "Order lunch with 3 friends"];
@@ -172,7 +188,7 @@ function stampLast(order) {
 
 async function send(text, aloud = false) {
   stopListening(); hush();
-  document.querySelectorAll(".ideas, .answer").forEach((n) => n.remove());
+  document.querySelectorAll("#log .ideas, #log .answer").forEach((n) => n.remove());
   say("user", text);
   $("send").disabled = true;
   const trace = el("details", "", "trace"), list = el("ul"), title = el("summary", "Working…");
@@ -255,6 +271,7 @@ function showOrder(o) {
     nodes.push(button);
   }
   $("order").replaceChildren(...nodes);
+  const badge = document.querySelector(`[data-order="${o.order_id}"]`); if (badge) badge.textContent = STAGES[o.status] || "Cancelled";
 }
 
 async function track(order) {
