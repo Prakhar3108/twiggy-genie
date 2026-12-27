@@ -6,11 +6,13 @@
 <title>Twiggy Genie: order food by chat</title>
 <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/style.css">
+<script src="/static/theme.js"></script>
 </head>
 <body>
 <div id="welcome" hidden>
   <nav><a class="brand" href="/"><img src="/static/logo.svg" alt="">Twiggy Genie</a>
-    <span><button type="button" id="go-login" class="link">Sign in</button>
+    <span><button type="button" class="theme link"></button>
+    <button type="button" id="go-login" class="link">Sign in</button>
     <button type="button" id="go-signup">Create account</button></span></nav>
   <section class="hero">
     <div>
@@ -77,6 +79,7 @@
   <section id="chat">
     <header><span class="brand"><img src="/static/logo.svg" alt="">Genie</span> <span id="who"></span>
       <button id="toggle-cart" aria-expanded="false">Cart and orders</button>
+      <button type="button" class="theme link"></button>
       <button id="edit-profile" class="link">Profile</button>
       <button id="copy-token" class="link">Copy MCP token</button>
       <button id="new-chat" class="link">New chat</button>
